@@ -182,7 +182,9 @@ const distoriaContent = {
                 </div>
                 <div class="challenge-answer">
                     많은 물리 연산으로 인한 프레임 드랍이 심각했습니다. 
-                    Unity의 기본 Physics 대신 DOTS의 JobSystem과 UniTask를 활용해 물리 연산을 비동기로 처리하여 
+                    처음에는 Physics.Raycast 동기 호출을 썼고, 이를 총알마다 JobSystem Physics Command를 예약하는 방식으로 바꿨지만 
+                    총알이 많아지자 총알별 예약과 대기 비용이 다시 병목이 되었습니다. 
+                    그래서 PhysicsManager가 모든 총알의 요청을 모아 FixedUpdate마다 한 번에 처리하고 UniTask로 결과를 기다리도록 바꿔 
                     메인 스레드 부하를 줄였고, 결과적으로 안정적인 60FPS를 달성했습니다.
                 </div>
                 <div class="metric-charts">
@@ -192,7 +194,7 @@ const distoriaContent = {
                             <span class="chart-sub">낮을수록 좋음</span>
                         </figcaption>
                         <div class="chart-canvas sm">
-                            <canvas data-chart="distoriaTime" role="img" aria-label="물리 처리 시간: 이전 330ms, 이후 3ms"></canvas>
+                            <canvas data-chart="distoriaTime" role="img" aria-label="프레임당 물리 처리 시간: 이전 324ms, 이후 4.3ms"></canvas>
                         </div>
                     </figure>
                     <figure class="chart-card">
@@ -201,10 +203,10 @@ const distoriaContent = {
                             <span class="chart-sub">낮을수록 좋음</span>
                         </figcaption>
                         <div class="chart-canvas sm">
-                            <canvas data-chart="distoriaGc" role="img" aria-label="GC Allocation: 이전 4,000KB, 이후 400KB"></canvas>
+                            <canvas data-chart="distoriaGc" role="img" aria-label="프레임당 GC Allocation: 이전 14.2MB, 이후 420KB"></canvas>
                         </div>
                     </figure>
-                    <p class="chart-source">프로파일러 측정: Physics.Raycast 동기 호출에서 JobSystem Physics Command 배치 처리로 전환한 전후 (이전 330ms, 4,000KB / 이후 3ms, 400KB)</p>
+                    <p class="chart-source">Unity Profiler 측정: 총알마다 Physics Command를 예약하던 방식에서 PhysicsManager 일괄 처리로 바꾼 전후 (이전 324ms, 14.2MB / 이후 4.3ms, 420KB). 총알 1,000발, FixedUpdate.ScriptRunBehaviourFixedUpdate 프레임당 값(300프레임 중앙값), Unity 6000.0.32f1 Editor, i3-12100F / RTX 2060</p>
                 </div>
             </div>
             <div class="challenge-item">
@@ -231,8 +233,8 @@ const distoriaContent = {
                 <a href="https://youtu.be/Rod2KIllyt4" class="modal-btn modal-btn-secondary" target="_blank" onclick="event.stopPropagation();">
                     YouTube 플레이 영상
                 </a>
-                <a href="Distoria Source Codes.zip" class="modal-btn modal-btn-code" target="_blank" onclick="event.stopPropagation();">
-                    소스 코드 다운로드
+                <a href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria" class="modal-btn modal-btn-code" target="_blank" rel="noopener" onclick="event.stopPropagation();">
+                    소스 코드 (GitHub)
                 </a>
             </div>
         </div>

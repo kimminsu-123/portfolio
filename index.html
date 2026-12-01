@@ -1682,7 +1682,7 @@
                         <p class="q">Camera Stacking으로 총기 가려짐은 해결했지만 드로우콜이 2배가 됐습니다. 비용 없이 해결한 방법은?</p>
                         <ul class="featured-points">
                             <li><strong>URP Render Feature</strong>로 무기와 플레이어를 마지막에 렌더링해 추가 드로우콜 없이 가려짐 해결</li>
-                            <li><strong>Job System Physics Command + UniTask</strong>로 물리 처리 시간을 <span class="num">330ms에서 3ms</span>로 줄여 60FPS 유지</li>
+                            <li><strong>Job System Physics Command + UniTask</strong>로 총알 1,000발 기준 프레임당 물리 처리 시간을 <span class="num">324ms에서 4.3ms</span>로 줄여 60FPS 유지</li>
                             <li><strong>Custom Inspector Spawner 툴</strong>로 몬스터 배치, 웨이브, 트리거를 클릭 한 번에 설정</li>
                         </ul>
                         <span class="more">상세 보기</span>
@@ -2434,11 +2434,11 @@
                 format: v => formatNumber(v, 0), tick: v => (v >= 1000 ? v / 1000 + 'K' : v)
             },
             distoriaTime: {
-                labels: ['이전 (Raycast)', '이후 (Physics Command)'], data: [330, 3], colors: BEFORE_AFTER,
+                labels: ['이전 (총알별 Job)', '이후 (일괄 처리)'], data: [324, 4.3], colors: BEFORE_AFTER,
                 format: v => v + ' ms', tick: v => v, compact: true
             },
             distoriaGc: {
-                labels: ['이전 (Raycast)', '이후 (Physics Command)'], data: [4000, 400], colors: BEFORE_AFTER,
+                labels: ['이전 (총알별 Job)', '이후 (일괄 처리)'], data: [14540, 420], colors: BEFORE_AFTER,
                 format: v => formatNumber(v, 0) + ' KB', tick: v => (v >= 1000 ? v / 1000 + 'K' : v), compact: true
             }
         };
