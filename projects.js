@@ -6,7 +6,7 @@ const distoriaContent = {
         period: "2025.03.01 - 2025.11.10",
         platform: "PC",
         team: "16명",
-        role: "Unity Client Developer / 리드 프로그래머 / TD"
+        role: "Unity Client Developer / 리드 프로그래머"
     },
     html: `
         <div class="modal-section">
@@ -249,7 +249,7 @@ const didduckingContent = {
         period: "2024.09.01 - 2024.12.06",
         platform: "PC",
         team: "11명",
-        role: "Unity Client Developer / 리드 프로그래머 / TD"
+        role: "Unity Client Developer / 리드 프로그래머"
     },
     html: `
         <div class="modal-section">
