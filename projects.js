@@ -100,7 +100,7 @@ const distoriaContent = {
                     <div class="responsibility-title">개발 툴 및 서버</div>
                     <div class="responsibility-description">
                         커스텀 에디터를 활용한 레벨 디자인 툴 개발, 파일 로깅 시스템 구축, 
-                        졸업작품 시연용 랭킹 서버 개발 (C# Winform)
+                        졸업작품 시연용 랭킹 서버 개발 (C# WinForms)
                     </div>
                 </div>
             </div>
@@ -145,7 +145,7 @@ const distoriaContent = {
                 <span class="tech-item">UniTask</span>
                 <span class="tech-item">Job System</span>
                 <span class="tech-item">FMOD</span>
-                <span class="tech-item">C# Winform (서버)</span>
+                <span class="tech-item">C# WinForms (서버)</span>
             </div>
         </div>
 
@@ -296,7 +296,7 @@ const didduckingContent = {
                 <div class="responsibility-item">
                     <div class="responsibility-title">핵심 시스템 설계 및 구현</div>
                     <div class="responsibility-description">
-                        FSM 모듈 코드 설계 및 구현, Scriptable Object 기반 Object Pool 시스템 개발, 
+                        FSM 모듈 코드 설계 및 구현, ScriptableObject 기반 Object Pool 시스템 개발, 
                         다중 씬 관리 시스템, 모듈형 Utilities 코드 개발
                     </div>
                 </div>
@@ -369,7 +369,7 @@ const didduckingContent = {
             <div class="tech-stack-list">
                 <span class="tech-item">Unity</span>
                 <span class="tech-item">C#</span>
-                <span class="tech-item">Github</span>
+                <span class="tech-item">GitHub</span>
                 <span class="tech-item">Tilemap</span>
                 <span class="tech-item">Cinemachine</span>
                 <span class="tech-item">Timeline</span>
@@ -406,10 +406,10 @@ const didduckingContent = {
             <div class="challenge-item">
                 <div class="challenge-question">
                     <span>Q.</span>
-                    <span>Object Pool을 Scriptable Object로 구현한 이유는?</span>
+                    <span>Object Pool을 ScriptableObject로 구현한 이유는?</span>
                 </div>
                 <div class="challenge-answer">
-                    Scriptable Object를 활용하면 Pool 설정을 데이터로 관리할 수 있고, 
+                    ScriptableObject를 활용하면 Pool 설정을 데이터로 관리할 수 있고, 
                     인스펙터에서 직관적으로 설정을 변경할 수 있어 유지보수가 편리합니다. 
                     또한 런타임에 동적으로 Pool 크기를 조절할 수 있는 유연성도 확보했습니다.
                 </div>
@@ -560,7 +560,7 @@ const talContent = {
             <div class="tech-stack-list">
                 <span class="tech-item">Unity</span>
                 <span class="tech-item">C#</span>
-                <span class="tech-item">Github</span>
+                <span class="tech-item">GitHub</span>
                 <span class="tech-item">Tilemap</span>
                 <span class="tech-item">DOTween</span>
                 <span class="tech-item">A* Pathfinding</span>
@@ -666,7 +666,7 @@ const racingCarContent = {
                     Unity Lobby Service와 자체 UDP 서버를 결합하여 구현한 학교 과제 프로젝트입니다.
                 </p>
                 <p style="line-height: 1.8; color: var(--text-muted); font-style: italic;">
-                    청강 문화산업대학교 게임 프로그래밍 과제
+                    청강문화산업대학교 게임 프로그래밍 과제
                 </p>
             </div>
         </div>
@@ -745,7 +745,7 @@ const racingCarContent = {
             <div class="tech-stack-list">
                 <span class="tech-item">Unity</span>
                 <span class="tech-item">C#</span>
-                <span class="tech-item">Github</span>
+                <span class="tech-item">GitHub</span>
                 <span class="tech-item">UDP</span>
                 <span class="tech-item">Unity Lobby Service</span>
                 <span class="tech-item">Rigidbody Physics</span>
@@ -904,7 +904,7 @@ const simpleChatContent = {
                     <div class="feature-description">효율적인 메시지 직렬화/역직렬화</div>
                 </div>
                 <div class="feature-item">
-                    <div class="feature-title">Winform UI</div>
+                    <div class="feature-title">WinForms UI</div>
                     <div class="feature-description">직관적인 데스크톱 인터페이스</div>
                 </div>
             </div>
@@ -915,7 +915,7 @@ const simpleChatContent = {
                 기술 스택
             </h3>
             <div class="tech-stack-list">
-                <span class="tech-item">C# Winform</span>
+                <span class="tech-item">C# WinForms</span>
                 <span class="tech-item">TCP Socket</span>
                 <span class="tech-item">.NET Framework</span>
             </div>
@@ -1076,7 +1076,7 @@ const hungrySquirrelContent = {
             <div class="tech-stack-list">
                 <span class="tech-item">Unity</span>
                 <span class="tech-item">C#</span>
-                <span class="tech-item">Github</span>
+                <span class="tech-item">GitHub</span>
             </div>
         </div>
 
@@ -1676,7 +1676,7 @@ const imtsoft_package_systemContent = {
                     <span>자체 VCat 신용카드 결제는 어떻게 개발했나요?</span>
                 </div>
                 <div class="challenge-answer">
-			C# Winform 으로 구현했으며 Van 사와 연결하여 DLL 연결을 통해서 통신을 하도록 하였습니다.
+			C# WinForms로 구현했으며 Van 사와 연결하여 DLL 연결을 통해서 통신을 하도록 하였습니다.
 			VCat 에서 Van 사를 설정을 통해서 설정할 수 있으며 해당 Van 사를 통해 결제가 되도록 하였습니다.
                 </div>
             </div>
@@ -1771,7 +1771,7 @@ const imtsoft_ourhome_mealContent = {
                 기술 스택
             </h3>
             <div class="tech-stack-list">
-                <span class="tech-item">C# Winform</span>
+                <span class="tech-item">C# WinForms</span>
                 <span class="tech-item">MariaDB</span>
                 <span class="tech-item">MySQL</span>
             </div>
@@ -1947,18 +1947,18 @@ const tenacities_toanyContent = {
                 <span class="tech-item">C#</span>
                 <span class="tech-item">Rider</span>
                 <span class="tech-item">Git</span>
-                <span class="tech-item">XCode</span>
+                <span class="tech-item">Xcode</span>
                 <span class="tech-item">Android Studio</span>
                 <span class="tech-item">Timeline</span>
                 <span class="tech-item">Cinemachine</span>
                 <span class="tech-item">Protobuf</span>
                 <span class="tech-item">DOTween</span>
-                <span class="tech-item">Google Mediapipe</span>
+                <span class="tech-item">Google MediaPipe</span>
                 <span class="tech-item">Agora</span>
-                <span class="tech-item">Socket IO</span>
+                <span class="tech-item">Socket.IO</span>
                 <span class="tech-item">AWS S3</span>
-                <span class="tech-item">ARFoundation</span>
-                <span class="tech-item">Addressable</span>
+                <span class="tech-item">AR Foundation</span>
+                <span class="tech-item">Addressables</span>
             </div>
         </div>
 
@@ -2149,7 +2149,7 @@ const tenacities_duettaeboContent = {
                 <span class="tech-item">Photon</span>
                 <span class="tech-item">Steam API</span>
                 <span class="tech-item">AWS S3</span>
-                <span class="tech-item">Addressable</span>
+                <span class="tech-item">Addressables</span>
             </div>
         </div>
 
@@ -2323,7 +2323,7 @@ const tenacities_cryptobuddiesContent = {
                 <span class="tech-item">Git</span>
                 <span class="tech-item">DOTween</span>
                 <span class="tech-item">AWS S3</span>
-                <span class="tech-item">Addressable</span>
+                <span class="tech-item">Addressables</span>
                 <span class="tech-item">Unity Analytics</span>
             </div>
         </div>
@@ -2565,7 +2565,7 @@ const sceneNoteContent = {
                     이 방식은 노트를 많이 설치할수록 씬이 무거워지며, 2명 이상의 작업자가 노트를 수정하거나 씬을 변경할 경우 병합 충돌이 발생해 작업 내역이 유실될 위험이 있었습니다.
                 </p>
                 <p style="line-height: 1.8; color: var(--text-secondary); margin-bottom: 1rem;">
-                    이를 해결하기 위해 <strong>Scriptable Object</strong> 기반의 데이터와 <strong>Editor Rendering</strong>을 분리하여 씬의 무게와 충돌 문제를 근본적으로 해결한 협업용 에디터 툴을 개발했습니다.
+                    이를 해결하기 위해 <strong>ScriptableObject</strong> 기반의 데이터와 <strong>Editor Rendering</strong>을 분리하여 씬의 무게와 충돌 문제를 근본적으로 해결한 협업용 에디터 툴을 개발했습니다.
                 </p>
             </div>
         </div>
@@ -2578,7 +2578,7 @@ const sceneNoteContent = {
                 <div class="responsibility-item">
                     <div class="responsibility-title">1. 데이터 및 렌더링 분리 (SO 기반)</div>
                     <div class="responsibility-description">
-                        GameObject에 컴포넌트를 붙이는 방식 대신, 데이터를 담은 Scriptable Object와 현재 활성화된 씬의 노트를 그려주는 중앙 Renderer 클래스(MVP 패턴 구조)로 로직을 완전히 분리했습니다.
+                        GameObject에 컴포넌트를 붙이는 방식 대신, 데이터를 담은 ScriptableObject와 현재 활성화된 씬의 노트를 그려주는 중앙 Renderer 클래스(MVP 패턴 구조)로 로직을 완전히 분리했습니다.
                     </div>
                 </div>
                 <div class="responsibility-item">
