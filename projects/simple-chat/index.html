@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="김민수 포트폴리오: Simple Chat">
+    <title>Simple Chat | 김민수</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body class="project-page">
+    <nav>
+        <div class="container">
+            <a href="../../index.html" class="nav-logo">김민수<span>Unity Client Developer</span></a>
+            <ul class="nav-links">
+                <li><a href="../../index.html#projects">프로젝트</a></li>
+                <li><a href="../../index.html#research">연구</a></li>
+                <li><a href="../../index.html#experience">경력</a></li>
+                <li><a href="../../index.html#activities">활동</a></li>
+                <li><a href="../../index.html#skills">기술</a></li>
+                <li><a href="../../index.html#contact">연락</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-main">
+        <a class="back-link" href="../../index.html#projects">← 프로젝트 목록</a>
+        <article class="project-sheet">
+            <header class="modal-header">
+                <h1 class="modal-title">Simple Chat</h1>
+                <p class="modal-subtitle">C# Winform과 TCP 소켓 통신을 활용한 채팅 프로그램</p>
+                <div class="modal-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">기간</span>
+                        <span class="meta-value num">2023.11.29 - 2023.12.06</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">플랫폼</span>
+                        <span class="meta-value">PC (Windows)</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">팀 구성</span>
+                        <span class="meta-value">1명 (개인 프로젝트)</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">역할</span>
+                        <span class="meta-value">Client &amp; Server Developer</span>
+                    </div>
+                </div>
+            </header>
+            <div class="modal-body">
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                미디어
+            </h3>
+            <div class="media-gallery">
+		<div class="media-item" style="width:100%;">
+                    <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+			<iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 2px solid var(--accent-primary); border-radius: 12px;" src="https://www.youtube.com/embed/s_oHRZ2PL_o?si=KVyzXTQnPD0oq6d9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                프로젝트 개요
+            </h3>
+            <div class="overview-content">
+                <p style="line-height: 1.8; color: var(--text-secondary); margin-bottom: 1rem;">
+                    C# Winform을 활용하여 제작한 TCP 기반 채팅 프로그램입니다. 
+                    네트워크 프로그래밍의 기초를 학습하기 위한 개인 프로젝트로 제작되었습니다.
+                </p>
+                <p style="line-height: 1.8; color: var(--text-muted); font-style: italic;">
+                    네트워크 프로그래밍 학습 목적의 개인 프로젝트
+                </p>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                담당 업무 및 기여
+            </h3>
+            <div class="responsibility-list">
+                <div class="responsibility-item">
+                    <div class="responsibility-title">TCP 소켓 통신 구현</div>
+                    <div class="responsibility-description">
+                        TCP 프로토콜을 활용한 클라이언트-서버 간 소켓 연결 및 
+                        실시간 메시지 송수신 로직을 구현했습니다.
+                    </div>
+                </div>
+                <div class="responsibility-item">
+                    <div class="responsibility-title">패킷 처리 시스템</div>
+                    <div class="responsibility-description">
+                        메시지 직렬화와 역직렬화, 패킷 송수신 프로토콜을 설계하고 구현했습니다.
+                    </div>
+                </div>
+                <div class="responsibility-item">
+                    <div class="responsibility-title">UI 개발</div>
+                    <div class="responsibility-description">
+                        C# Winform을 사용하여 사용자 친화적인 채팅 인터페이스를 제작했습니다.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                주요 기능
+            </h3>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-title">실시간 채팅</div>
+                    <div class="feature-description">TCP 기반 실시간 메시지 송수신</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-title">다중 사용자</div>
+                    <div class="feature-description">여러 클라이언트 동시 접속 지원</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-title">패킷 처리</div>
+                    <div class="feature-description">효율적인 메시지 직렬화/역직렬화</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-title">WinForms UI</div>
+                    <div class="feature-description">직관적인 데스크톱 인터페이스</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                기술 스택
+            </h3>
+            <div class="tech-stack-list">
+                <span class="tech-item">C# WinForms</span>
+                <span class="tech-item">TCP Socket</span>
+                <span class="tech-item">.NET Framework</span>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                기술적 도전과 해결
+            </h3>
+            <div class="challenge-item">
+                <div class="challenge-question">
+                    <span>Q.</span>
+                    <span>TCP 소켓 통신의 핵심 개념은 무엇인가요?</span>
+                </div>
+                <div class="challenge-answer">
+                    TCP는 연결 지향 프로토콜로 신뢰성 있는 데이터 전송을 보장합니다. 
+                    서버는 특정 포트에서 클라이언트의 연결을 대기(Listen)하고, 
+                    클라이언트는 서버에 연결(Connect)한 후 양방향 통신을 수행합니다. 
+                    이 프로젝트를 통해 소켓 프로그래밍의 기본 개념을 익힐 수 있었습니다.
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                학습 내용
+            </h3>
+            <div style="background:var(--bg-secondary);padding:1.5rem;border-radius:12px;border-left:3px solid var(--accent-primary);">
+                <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1rem;">
+                    <strong style="color:var(--text-primary);">네트워크 프로그래밍 기초</strong><br>
+                    TCP/IP 프로토콜의 작동 원리와 소켓 프로그래밍의 기본 개념을 학습했습니다. 
+                    서버-클라이언트 구조와 비동기 통신 방식을 이해하게 되었습니다.
+                </p>
+                <p style="color:var(--text-secondary);line-height:1.8;">
+                    <strong style="color:var(--text-primary);">실시간 통신 구현</strong><br>
+                    메시지 큐, 패킷 처리, 동시성 제어 등 실시간 애플리케이션 개발에 필요한 
+                    핵심 기술들을 실습을 통해 체득했습니다.
+                </p>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                링크
+            </h3>
+            <div class="modal-links">
+                <a href="https://spiny-curve-75f.notion.site/Simple-Chat-264e911996b44b438cc93f3fbba378ff?source=copy_link" class="modal-btn modal-btn-primary" target="_blank" onclick="event.stopPropagation();">
+                    Notion 페이지
+                </a>
+                <a href="https://github.com/kimminsu-123/SimpleChat" class="modal-btn modal-btn-secondary" target="_blank" onclick="event.stopPropagation();">
+                    GitHub 저장소
+                </a>
+            </div>
+        </div>
+    
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Kim Min Soo</p>
+        </div>
+    </footer>
+    <script data-goatcounter="https://kms-web-dev.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="김민수 포트폴리오: 자체 패키지 시스템">
+    <title>자체 패키지 시스템 | 김민수</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body class="project-page">
+    <nav>
+        <div class="container">
+            <a href="../../index.html" class="nav-logo">김민수<span>Unity Client Developer</span></a>
+            <ul class="nav-links">
+                <li><a href="../../index.html#projects">프로젝트</a></li>
+                <li><a href="../../index.html#research">연구</a></li>
+                <li><a href="../../index.html#experience">경력</a></li>
+                <li><a href="../../index.html#activities">활동</a></li>
+                <li><a href="../../index.html#skills">기술</a></li>
+                <li><a href="../../index.html#contact">연락</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-main">
+        <a class="back-link" href="../../index.html#projects">← 프로젝트 목록</a>
+        <article class="project-sheet">
+            <header class="modal-header">
+                <h1 class="modal-title">자체 패키지 시스템</h1>
+                <p class="modal-subtitle">POS / KIOSK / DID / DIT / MIS 통합 시스템</p>
+                <div class="modal-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">기간</span>
+                        <span class="meta-value num">2020.08 - 2022.05</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">플랫폼</span>
+                        <span class="meta-value">Windows</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">팀 구성</span>
+                        <span class="meta-value">IMTSOFT</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">역할</span>
+                        <span class="meta-value">애플리케이션 개발자</span>
+                    </div>
+                </div>
+            </header>
+            <div class="modal-body">
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                회사 프로젝트
+            </h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                IMTSOFT 자체 개발 통합 패키지 시스템 (POS, KIOSK, DID, DIT, MIS) 개발 및 유지보수 프로젝트입니다.
+            </p>
+        </div>
+
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                담당 업무 및 기여
+            </h3>
+            <div class="responsibility-list">
+                <div class="responsibility-item">
+                    <div class="responsibility-title">결제 시스템 개발</div>
+                    <div class="responsibility-description">
+                        신용카드 결제 개발 (자체 VCat 사용), 자사 앱 연동 온라인 RF 결제 개발, 
+                        VCat 결제 오류 수정
+                    </div>
+                </div>
+                <div class="responsibility-item">
+                    <div class="responsibility-title">티켓팅 시스템 개발</div>
+                    <div class="responsibility-description">
+                        애견 테마 파크 띠지 출력 개발, 대전 월드컵 온라인 티켓 기능 연동 및 판매 개발
+                    </div>
+                </div>
+                <div class="responsibility-item">
+                    <div class="responsibility-title">멤버십 시스템 개발</div>
+                    <div class="responsibility-description">
+                        회원 적립, 할인 등 멤버십 기능 개발
+                    </div>
+                </div>
+                <div class="responsibility-item">
+                    <div class="responsibility-title">주문 및 배달 시스템</div>
+                    <div class="responsibility-description">
+                        자사 배달 앱 연동 온라인 주문 처리 기능 개발, 
+                        바로고 도시 주방 서비스 API 연동 개발
+                    </div>
+                </div>
+                <div class="responsibility-item">
+                    <div class="responsibility-title">테이블 서비스 시스템</div>
+                    <div class="responsibility-description">
+                        후불제(테이블 서비스)와 KDS(Kitchen Display System) 연동 개발
+                    </div>
+                </div>
+                <div class="responsibility-item">
+                    <div class="responsibility-title">데이터 관리</div>
+                    <div class="responsibility-description">
+                        데이터 검증 쿼리 개발, 고객 충전 및 사용/잔액 데이터 검증 쿼리 개발
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                기술 스택
+            </h3>
+            <div class="tech-stack-list">
+                <span class="tech-item">VB6</span>
+                <span class="tech-item">MSSQL</span>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                기술적 도전과 해결
+            </h3>
+            <div class="challenge-item">
+                <div class="challenge-question">
+                    <span>Q.</span>
+                    <span>자체 VCat 신용카드 결제는 어떻게 개발했나요?</span>
+                </div>
+                <div class="challenge-answer">
+			C# WinForms로 구현했으며 Van 사와 연결하여 DLL 연결을 통해서 통신을 하도록 하였습니다.
+			VCat 에서 Van 사를 설정을 통해서 설정할 수 있으며 해당 Van 사를 통해 결제가 되도록 하였습니다.
+                </div>
+            </div>
+            <div class="challenge-item">
+                <div class="challenge-question">
+                    <span>Q.</span>
+                    <span>바로고 도시 주방 서비스 API 연동은 어떻게 구현했나요?</span>
+                </div>
+                <div class="challenge-answer">
+			바로고측에서 API 를 전달해주었습니다. 데몬 프로그램을 통해서 API 통신을 통해 예약이 들어올 경우 DB 에 넣고 POS 에서는 DB 에 새로운 데이터가 삽입되면 화면에 띄우도록 구현했습니다.
+                </div>
+            </div>
+            <div class="challenge-item">
+                <div class="challenge-question">
+                    <span>Q.</span>
+                    <span>후불제 테이블 서비스와 KDS 연동은 어떻게 구현했나요?</span>
+                </div>
+                <div class="challenge-answer">
+			후불제 테이블 서비스가 추가됨에 따라 주방 디스플레이 시스템에도 띄워야했습니다. 따라서 결제가 되는 시점이 아닌 주문이 되는 시점으로 하여금 데이터를 띄울 수 있도록 하였으며 주문이 되면 Order Table 에 데이터가 삽입되면서 주문이 취소될 경우 데이터 삭제가 아닌 Flag 변경의 방식으로 하여 데이터를 숨길 수 있도록 하였습니다.
+                </div>
+            </div>
+        </div>
+    
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Kim Min Soo</p>
+        </div>
+    </footer>
+    <script data-goatcounter="https://kms-web-dev.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

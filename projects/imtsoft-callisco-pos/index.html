@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="김민수 포트폴리오: 캘리스코 POS 시스템">
+    <title>캘리스코 POS 시스템 | 김민수</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body class="project-page">
+    <nav>
+        <div class="container">
+            <a href="../../index.html" class="nav-logo">김민수<span>Unity Client Developer</span></a>
+            <ul class="nav-links">
+                <li><a href="../../index.html#projects">프로젝트</a></li>
+                <li><a href="../../index.html#research">연구</a></li>
+                <li><a href="../../index.html#experience">경력</a></li>
+                <li><a href="../../index.html#activities">활동</a></li>
+                <li><a href="../../index.html#skills">기술</a></li>
+                <li><a href="../../index.html#contact">연락</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-main">
+        <a class="back-link" href="../../index.html#projects">← 프로젝트 목록</a>
+        <article class="project-sheet">
+            <header class="modal-header">
+                <h1 class="modal-title">캘리스코 POS 시스템</h1>
+                <p class="modal-subtitle">캘리스코 매장용 POS 시스템 개발 및 유지보수</p>
+                <div class="modal-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">기간</span>
+                        <span class="meta-value num">2020.08 - 2022.05</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">플랫폼</span>
+                        <span class="meta-value">Windows</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">팀 구성</span>
+                        <span class="meta-value">IMTSOFT</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">역할</span>
+                        <span class="meta-value">애플리케이션 개발자</span>
+                    </div>
+                </div>
+            </header>
+            <div class="modal-body">
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                회사 프로젝트
+            </h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                IMTSOFT에서 진행한 캘리스코 매장 POS 시스템 개발 및 유지보수 프로젝트입니다.
+            </p>
+        </div>
+
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                담당 업무 및 기여
+            </h3>
+            <div class="responsibility-list">
+                <div class="responsibility-item">
+                    <div class="responsibility-title">결제 시스템 연동</div>
+                    <div class="responsibility-description">
+                        자사 시스템의 고객사 및 고객 데이터 연동하여 자사 RF 결제 추가, 
+                        A1 포인트 결제 추가 (아워홈과 연동)
+                    </div>
+                </div>
+                <div class="responsibility-item">
+                    <div class="responsibility-title">멤버십 시스템 개발</div>
+                    <div class="responsibility-description">
+                        캘리 랜드 멤버십 관련 간편 회원가입 기능 개발
+                    </div>
+                </div>
+                <div class="responsibility-item">
+                    <div class="responsibility-title">QR 오더 및 주방 시스템</div>
+                    <div class="responsibility-description">
+                        QR 오더 주문 수신 이후 주방 프린터 출력 기능 개발 및 수정
+                    </div>
+                </div>
+                <div class="responsibility-item">
+                    <div class="responsibility-title">데이터베이스 연동</div>
+                    <div class="responsibility-description">
+                        MySQL 서버와 MSSQL 서버 간 데이터 연동 프로그램 개발 및 수정, 
+                        Transaction 데이터 서버 전송 이슈 해결
+                    </div>
+                </div>
+                <div class="responsibility-item">
+                    <div class="responsibility-title">UI 컨트롤 개발</div>
+                    <div class="responsibility-description">
+                        듀얼 모니터 영상 출력 컨트롤 버그 해결을 위한 새로운 컨트롤 개발 및 적용
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                기술 스택
+            </h3>
+            <div class="tech-stack-list">
+                <span class="tech-item">VB6</span>
+                <span class="tech-item">MSSQL</span>
+                <span class="tech-item">MySQL</span>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <h3 class="modal-section-title">
+                기술적 도전과 해결
+            </h3>
+            <div class="challenge-item">
+                <div class="challenge-question">
+                    <span>Q.</span>
+                    <span>MySQL과 MSSQL 간 데이터 연동은 어떻게 구현했나요?</span>
+                </div>
+                <div class="challenge-answer">
+			캘리스코 본사 메인 DB는 Mysql 로 구현이 되어있으며 포스기나 각 기기, 서버 PC 에서는 MySql 로 개발이 되어있었습니다.
+			각 기기는 서버 PC 에 데몬 프로그램으로 데이터를 전송하게 되는데, 서버 PC 에서는 일정 주기별로 스케쥴러를 사용하여 Batch 파일을 만들어 메인 DB에 연결하여 메인 DB에 맞는 데이터를 Select 하여 Insert 하도록 하였습니다.
+                </div>
+            </div>
+            <div class="challenge-item">
+                <div class="challenge-question">
+                    <span>Q.</span>
+                    <span>듀얼 모니터 영상 출력 컨트롤 버그는 어떻게 해결했나요?</span>
+                </div>
+                <div class="challenge-answer">
+			VB6 에서 컨트롤을 사용할 때 DLL 로 연결하여 사용하였습니다. 하지만 포스 기기 윈도우 업데이트가 진행됨에 따라 작동이 안되는 이슈가 발생했고, 이를 해결하기 위해 해당 윈도우 버전에서도 비디오 재생 작동이 되는 로직을 찾아 해당 로직으로 컨트롤을 만들어 대체하도록 하였습니다.
+                </div>
+            </div>
+        </div>
+    
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Kim Min Soo</p>
+        </div>
+    </footer>
+    <script data-goatcounter="https://kms-web-dev.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
