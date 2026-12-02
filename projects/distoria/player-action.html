@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Distoria 플레이어 액션: 상호작용(길게 누르기), Fire, Reload, ESC. 상호작용 감지에 물리 최적화의 Raycast 센서 사용.">
+    <title>플레이어 액션 · Distoria | 김민수</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body class="project-page">
+    <nav>
+        <div class="container">
+            <a href="../../index.html" class="nav-logo">김민수<span>Unity Client Developer</span></a>
+            <ul class="nav-links">
+                <li><a href="../../index.html#projects">프로젝트</a></li>
+                <li><a href="../../index.html#research">연구</a></li>
+                <li><a href="../../index.html#experience">경력</a></li>
+                <li><a href="../../index.html#activities">활동</a></li>
+                <li><a href="../../index.html#skills">기술</a></li>
+                <li><a href="../../index.html#contact">연락</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-main">
+        <a class="back-link" href="./#other-systems">← Distoria 기타 시스템 목록</a>
+        <article class="sys">
+            <header class="sys-header">
+                <p class="sys-project"><a href="./">로그라이크 FPS (Distoria)</a> · <a href="./#other-systems">기타 시스템</a></p>
+                <h1 class="sys-title">플레이어 액션</h1>
+                <p class="etc-lead">상호작용(길게 누르기), Fire, Reload, ESC. 상호작용 감지에 물리 최적화의 Raycast 센서 사용.</p>
+            </header>
+            <section class="stage" id="overview"><h3 class="stage-title"><span class="stage-no">01</span>개요</h3><ul class="etc-points"><li>공통 액션 틀(PlayerActionBase)의 흐름에 맞춰 4개 액션을 구현했다. Validate 가 참이면 등록(OnRegister)되고, 등록된 동안 Execute, 끝나면 OnUnRegister.</li><li>상호작용: 카메라 앞을 Raycast 로 감지해 대상이 바뀌면 상호작용 UI 를 갱신한다. 대상마다 정해진 시간(InteractDuration)만큼 키를 누르고 있어야 실행되고, 키를 떼거나 시선이 다른 대상으로 가면 취소된다.</li><li>감지에는 물리 최적화 시스템의 OptimizedRaycastSensor 를 쓴다. 매 프레임 Physics.Raycast 를 직접 부르지 않고 일괄 처리 요청에 넣는다.</li><li>Fire 와 Reload 는 무기 시스템의 WeaponHandler 에 위임한다 (Trigger, Release, Reload).</li><li>ESC: 설정 창을 열고 TimeHandler 로 시간을 멈춘다. 씬을 불러오는 동안은 BlockCount 를 올려 열리지 않게 한다.</li></ul></section><section class="stage" id="structure"><h3 class="stage-title"><span class="stage-no">02</span>구조</h3><table class="etc-classes"><tbody><tr><th><code>PlayerInteractAction</code></th><td>길게 누르기 상호작용, Floating UI 표시</td></tr><tr><th><code>PlayerFireAction</code></th><td>누르는 동안 WeaponHandler.Trigger, 떼면 Release</td></tr><tr><th><code>PlayerReloadAction</code></th><td>누른 프레임에 WeaponHandler.Reload</td></tr><tr><th><code>PlayerEscAction</code></th><td>설정 창, 시간 정지, 커서 잠금 해제</td></tr></tbody></table></section><section class="stage" id="code"><h3 class="stage-title"><span class="stage-no">03</span>핵심 코드</h3><p class="etc-code-cap">상호작용: 누르고 있는 동안 타이머를 채우고, 대상이 바뀌거나 키를 떼면 취소. 다 채우면 Interact</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/Player/Actions/PlayerInteractAction.cs#L68-L109" target="_blank" rel="noopener">Player/Actions/PlayerInteractAction.cs</a><pre><code><span class="ln" data-n="68"><span class="tk-k">public</span> <span class="tk-k">override</span> <span class="tk-k">void</span> <span class="tk-f">Execute</span>()</span><span class="ln" data-n="69">{</span><span class="ln" data-n="70">    _pressTimer.Tick(Time.deltaTime);</span><span class="ln" data-n="71">    InteractionUI.Fill(Time.deltaTime);</span><span class="ln" data-n="72"></span><span class="ln" data-n="73">    <span class="tk-k">if</span> (_focusedHash != _detectHash || !InteractionKeyPressed)</span><span class="ln" data-n="74">    {                </span><span class="ln hl" data-n="75">        ForceUnRegister();</span><span class="ln" data-n="76">    }</span><span class="ln" data-n="77">}</span><span class="ln gap" data-n="">...</span><span class="ln" data-n="90"><span class="tk-k">public</span> <span class="tk-k">override</span> <span class="tk-k">bool</span> <span class="tk-f">Validate</span>()</span><span class="ln" data-n="91">{</span><span class="ln" data-n="92">    <span class="tk-k">if</span> (InteractionKeyDown)</span><span class="ln" data-n="93">    {</span><span class="ln" data-n="94">        DetectTarget();</span><span class="ln" data-n="95">    }</span><span class="ln" data-n="96">    <span class="tk-k">else</span></span><span class="ln" data-n="97">    {</span><span class="ln" data-n="98">        DetectFocus();</span><span class="ln" data-n="99">    }</span><span class="ln" data-n="100">    </span><span class="ln hl" data-n="101">    <span class="tk-k">return</span> InteractionKeyPressed &amp;&amp; _detectInteractable != <span class="tk-k">null</span> &amp;&amp; _focusedHash == _detectHash;</span><span class="ln" data-n="102">}</span><span class="ln" data-n="103"></span><span class="ln" data-n="104"><span class="tk-k">private</span> <span class="tk-k">void</span> <span class="tk-f">OnCompletedPress</span>()</span><span class="ln" data-n="105">{</span><span class="ln hl" data-n="106">    _focusedInteractable.Interact(PlayerController.gameObject);</span><span class="ln" data-n="107">    </span><span class="ln hl" data-n="108">    ForceUnRegister();</span><span class="ln" data-n="109">}</span></code></pre></div><p class="etc-code-cap">감지: 물리 최적화의 Raycast 센서에 요청하고 결과를 기다림</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/Player/Actions/PlayerInteractAction.cs#L111-L129" target="_blank" rel="noopener">Player/Actions/PlayerInteractAction.cs</a><pre><code><span class="ln" data-n="111"><span class="tk-k">private</span> <span class="tk-k">async</span> UniTask <span class="tk-f">RunSensor</span>()</span><span class="ln" data-n="112">{</span><span class="ln" data-n="113">    <span class="tk-k">if</span> (_data.Status == SensorStatus.Running)</span><span class="ln" data-n="114">    {</span><span class="ln" data-n="115">        <span class="tk-k">return</span>;</span><span class="ln" data-n="116">    }</span><span class="ln" data-n="117">    </span><span class="ln" data-n="118">    _data.SetModel(<span class="tk-k">new</span> OptimizedRaycastSensorModel</span><span class="ln" data-n="119">    {</span><span class="ln" data-n="120">        Origin = _playerCamera.transform.position,</span><span class="ln" data-n="121">        Direction = _playerCamera.transform.forward,</span><span class="ln" data-n="122">        Distance = detectDistance,</span><span class="ln" data-n="123">        LayerMask = interactionLayerMask</span><span class="ln" data-n="124">    }); </span><span class="ln" data-n="125">    </span><span class="ln hl" data-n="126">    PhysicsManager.Instance.AddRaycast(_data);</span><span class="ln" data-n="127"></span><span class="ln hl" data-n="128">    <span class="tk-k">await</span> _data.Handle.Task;</span><span class="ln" data-n="129">}</span></code></pre></div></section><section class="stage" id="related"><h3 class="stage-title"><span class="stage-no">04</span>관련 페이지</h3><ul class="etc-related"><li><a href="physics-optimization.html">물리 최적화: Raycast 일괄 처리 센서</a></li><li><a href="weapon.html">무기 시스템: Fire, Reload 가 호출하는 WeaponHandler</a></li><li><a href="floating-ui.html">Floating UI: 상호작용 대상 정보 표시</a></li><li><a href="utils.html">유틸 기능: ESC 가 쓰는 TimeHandler, CursorHandler</a></li></ul></section>
+            <nav class="sys-pager"><a href="buff.html">← 버프 시스템과 발동 조건</a><a href="object-pool.html">ScriptableObject 오브젝트 풀 →</a></nav>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Kim Min Soo</p>
+        </div>
+    </footer>
+    <script data-goatcounter="https://kms-web-dev.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Distoria 생산성을 올리는 유틸 기능: 커서 잠금 횟수 관리, 시간 정지 주체 관리, 씬 뷰 범위 표시, 확장 메서드.">
+    <title>생산성을 올리는 유틸 기능 · Distoria | 김민수</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body class="project-page">
+    <nav>
+        <div class="container">
+            <a href="../../index.html" class="nav-logo">김민수<span>Unity Client Developer</span></a>
+            <ul class="nav-links">
+                <li><a href="../../index.html#projects">프로젝트</a></li>
+                <li><a href="../../index.html#research">연구</a></li>
+                <li><a href="../../index.html#experience">경력</a></li>
+                <li><a href="../../index.html#activities">활동</a></li>
+                <li><a href="../../index.html#skills">기술</a></li>
+                <li><a href="../../index.html#contact">연락</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-main">
+        <a class="back-link" href="./#other-systems">← Distoria 기타 시스템 목록</a>
+        <article class="sys">
+            <header class="sys-header">
+                <p class="sys-project"><a href="./">로그라이크 FPS (Distoria)</a> · <a href="./#other-systems">기타 시스템</a></p>
+                <h1 class="sys-title">생산성을 올리는 유틸 기능</h1>
+                <p class="etc-lead">커서 잠금 횟수 관리, 시간 정지 주체 관리, 씬 뷰 범위 표시, 확장 메서드.</p>
+            </header>
+            <section class="stage" id="overview"><h3 class="stage-title"><span class="stage-no">01</span>개요</h3><ul class="etc-points"><li>CursorHandler: 커서 잠금 해제를 횟수로 센다. 커서가 필요한 UI 가 여러 개 겹쳐 열려도, 마지막 UI 가 닫힐 때만 다시 잠근다.</li><li>TimeHandler: 시간 배율을 바꾼 주체(author)를 기억해, 그 주체만 되돌릴 수 있게 한다. 다른 기능이 멈춘 시간을 엉뚱하게 풀지 않는다. FixedDeltaTime 도 같이 맞춘다.</li><li>Visualizer: 부채꼴, 원, 상자, 구, 모델 모양의 범위를 씬 뷰에 그린다. 감지 범위나 공격 범위를 에디터에서 바로 확인한다.</li><li>확장 메서드: GetOrAddComponent, ChangeLayerAll (하위 전체 레이어 변경), FindInChildrenContains, LookAtIgnoreY, Animator.CrossFade 대기 등.</li><li>Magnetic: 아이템이 플레이어 쪽으로 베지어 곡선을 그리며 끌려오는 자석 효과. 주변 감지는 물리 최적화의 OverlapSphere 센서를 쓴다.</li></ul></section><section class="stage" id="structure"><h3 class="stage-title"><span class="stage-no">02</span>구조</h3><table class="etc-classes"><tbody><tr><th><code>CursorHandler</code></th><td>잠금 해제 횟수 기반 커서 잠금</td></tr><tr><th><code>TimeHandler</code></th><td>주체를 기억하는 시간 배율 변경</td></tr><tr><th><code>Visualizer 계열 (Sector, Circle, Cube, Sphere, Model)</code></th><td>씬 뷰 범위 표시</td></tr><tr><th><code>GameObject, Transform, Animator 등 확장</code></th><td>반복 코드 줄이기</td></tr><tr><th><code>Magnetic</code></th><td>아이템 자석 흡수</td></tr></tbody></table></section><section class="stage" id="code"><h3 class="stage-title"><span class="stage-no">03</span>핵심 코드</h3><p class="etc-code-cap">CursorHandler: 열린 UI 수만큼 해제 횟수를 세고, 0 이 될 때만 잠금</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/Utils/Handler/CursorHandler.cs#L14-L35" target="_blank" rel="noopener">Utils/Handler/CursorHandler.cs</a><pre><code><span class="ln" data-n="14"><span class="tk-k">public</span> <span class="tk-k">static</span> <span class="tk-k">void</span> <span class="tk-f">Lock</span>()</span><span class="ln" data-n="15">{</span><span class="ln hl" data-n="16">    UnlockCount = Mathf.Max(<span class="tk-n">0</span>, UnlockCount - <span class="tk-n">1</span>);</span><span class="ln" data-n="17"></span><span class="ln hl" data-n="18">    <span class="tk-k">if</span> (UnlockCount &lt;= <span class="tk-n">0</span>)</span><span class="ln" data-n="19">    {</span><span class="ln" data-n="20">        Cursor.lockState = CursorLockMode.Locked;</span><span class="ln" data-n="21">        Cursor.visible = <span class="tk-k">false</span>;</span><span class="ln" data-n="22">    }</span><span class="ln" data-n="23">    </span><span class="ln" data-n="24">    Logger.Log(<span class="tk-s">&quot;Cursor&quot;</span>, <span class="tk-s">$&quot;Lock! {UnlockCount}&quot;</span>, Color.green);</span><span class="ln" data-n="25">}</span><span class="ln" data-n="26"></span><span class="ln" data-n="27"><span class="tk-k">public</span> <span class="tk-k">static</span> <span class="tk-k">void</span> <span class="tk-f">UnLock</span>()</span><span class="ln" data-n="28">{</span><span class="ln hl" data-n="29">    UnlockCount++;</span><span class="ln" data-n="30"></span><span class="ln" data-n="31">    Cursor.lockState = CursorLockMode.None;</span><span class="ln" data-n="32">    Cursor.visible = <span class="tk-k">true</span>;</span><span class="ln" data-n="33">    </span><span class="ln" data-n="34">    Logger.Log(<span class="tk-s">&quot;Cursor&quot;</span>, <span class="tk-s">$&quot;Un Lock! {UnlockCount}&quot;</span>, Color.green);</span><span class="ln" data-n="35">}</span></code></pre></div><p class="etc-code-cap">TimeHandler: 시간을 바꾼 주체만 되돌릴 수 있음</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/Utils/Handler/TimeHandler.cs#L10-L28" target="_blank" rel="noopener">Utils/Handler/TimeHandler.cs</a><pre><code><span class="ln" data-n="10"><span class="tk-k">public</span> <span class="tk-k">static</span> <span class="tk-k">void</span> <span class="tk-f">SetTimeScale</span>(<span class="tk-k">int</span> author, <span class="tk-k">float</span> scale)</span><span class="ln" data-n="11">{</span><span class="ln hl" data-n="12">    <span class="tk-k">if</span> (_curAuthor.Equals(author)) <span class="tk-k">return</span>;</span><span class="ln" data-n="13"></span><span class="ln" data-n="14">    _curAuthor = author;</span><span class="ln" data-n="15">    </span><span class="ln" data-n="16">    Time.timeScale = scale;</span><span class="ln" data-n="17">    Time.fixedDeltaTime = <span class="tk-n">0.005f</span> * scale;</span><span class="ln" data-n="18">}</span><span class="ln" data-n="19"></span><span class="ln" data-n="20"><span class="tk-k">public</span> <span class="tk-k">static</span> <span class="tk-k">void</span> <span class="tk-f">ResetTimeScale</span>(<span class="tk-k">int</span> author)</span><span class="ln" data-n="21">{</span><span class="ln hl" data-n="22">    <span class="tk-k">if</span> (!_curAuthor.Equals(author)) <span class="tk-k">return</span>;</span><span class="ln" data-n="23"></span><span class="ln" data-n="24">    _curAuthor = <span class="tk-n">0</span>;</span><span class="ln" data-n="25"></span><span class="ln" data-n="26">    Time.timeScale = <span class="tk-n">1f</span>;</span><span class="ln" data-n="27">    Time.fixedDeltaTime = <span class="tk-n">0.005f</span>;</span><span class="ln" data-n="28">}</span></code></pre></div></section><section class="stage" id="related"><h3 class="stage-title"><span class="stage-no">04</span>관련 페이지</h3><ul class="etc-related"><li><a href="player-action.html">플레이어 액션: ESC 에서 TimeHandler, CursorHandler 사용</a></li><li><a href="physics-optimization.html">물리 최적화: Magnetic 이 쓰는 OverlapSphere 센서</a></li></ul></section>
+            <nav class="sys-pager"><a href="object-pool.html">← ScriptableObject 오브젝트 풀</a><a href="floating-ui.html">Floating UI →</a></nav>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Kim Min Soo</p>
+        </div>
+    </footer>
+    <script data-goatcounter="https://kms-web-dev.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Distoria Floating UI: 바라본 아이템, 무기 위에 이름, 등급, 효과를 띄우고 카메라 쪽으로 회전.">
+    <title>Floating UI · Distoria | 김민수</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body class="project-page">
+    <nav>
+        <div class="container">
+            <a href="../../index.html" class="nav-logo">김민수<span>Unity Client Developer</span></a>
+            <ul class="nav-links">
+                <li><a href="../../index.html#projects">프로젝트</a></li>
+                <li><a href="../../index.html#research">연구</a></li>
+                <li><a href="../../index.html#experience">경력</a></li>
+                <li><a href="../../index.html#activities">활동</a></li>
+                <li><a href="../../index.html#skills">기술</a></li>
+                <li><a href="../../index.html#contact">연락</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-main">
+        <a class="back-link" href="./#other-systems">← Distoria 기타 시스템 목록</a>
+        <article class="sys">
+            <header class="sys-header">
+                <p class="sys-project"><a href="./">로그라이크 FPS (Distoria)</a> · <a href="./#other-systems">기타 시스템</a></p>
+                <h1 class="sys-title">Floating UI</h1>
+                <p class="etc-lead">바라본 아이템, 무기 위에 이름, 등급, 효과를 띄우고 카메라 쪽으로 회전.</p>
+            </header>
+            <section class="stage" id="overview"><h3 class="stage-title"><span class="stage-no">01</span>개요</h3><ul class="etc-points"><li>정보를 띄울 수 있는 대상은 IItemFloatingModel (아이콘, 이름, 등급, 설명, 효과, 띄울 위치)을 구현한다. 지금은 패시브 아이템과 무기가 구현한다.</li><li>상호작용 액션이 바라보는 대상을 감지할 때, 그 대상이 IItemFloatingModel 이면 Floating UI 를 대상 위치에 띄운다.</li><li>같은 대상을 계속 보고 있으면 위치만 옮기고 글자와 레이아웃 갱신은 건너뛴다.</li><li>월드 공간 UI 라서 LateUpdate 에서 카메라 쪽으로 회전시켜 항상 읽을 수 있게 한다.</li></ul></section><section class="stage" id="structure"><h3 class="stage-title"><span class="stage-no">02</span>구조</h3><table class="etc-classes"><tbody><tr><th><code>IItemFloatingModel</code></th><td>띄울 정보 인터페이스 (PassiveItem, WeaponBase 가 구현)</td></tr><tr><th><code>ItemFloatingUI</code></th><td>월드 공간 정보 창. Setup, 카메라 방향 회전</td></tr><tr><th><code>PlayerInteractAction</code></th><td>바라보는 대상이 바뀔 때 Setup, Show, Hide 호출</td></tr></tbody></table></section><section class="stage" id="code"><h3 class="stage-title"><span class="stage-no">03</span>핵심 코드</h3><p class="etc-code-cap">인터페이스와 표시: 같은 대상이면 위치만 갱신, 매 프레임 카메라 쪽으로 회전</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/UI/Main/ItemFloatingUI.cs#L8-L72" target="_blank" rel="noopener">UI/Main/ItemFloatingUI.cs</a><pre><code><span class="ln" data-n="8"><span class="tk-k">public</span> <span class="tk-k">interface</span> IItemFloatingModel</span><span class="ln" data-n="9">{</span><span class="ln" data-n="10">    <span class="tk-k">public</span> Sprite Icon { <span class="tk-k">get</span>; }</span><span class="ln" data-n="11">    <span class="tk-k">public</span> <span class="tk-k">string</span> Name { <span class="tk-k">get</span>; }</span><span class="ln" data-n="12">    <span class="tk-k">public</span> <span class="tk-k">string</span> Type { <span class="tk-k">get</span>; }</span><span class="ln" data-n="13">    <span class="tk-k">public</span> <span class="tk-k">string</span> Desc { <span class="tk-k">get</span>; }</span><span class="ln" data-n="14">    <span class="tk-k">public</span> <span class="tk-k">string</span> Effect { <span class="tk-k">get</span>; }</span><span class="ln" data-n="15">    <span class="tk-k">public</span> Transform ParentTr { <span class="tk-k">get</span>; }</span><span class="ln" data-n="16">}</span><span class="ln gap" data-n="">...</span><span class="ln" data-n="36">    <span class="tk-k">private</span> <span class="tk-k">void</span> <span class="tk-f">LateUpdate</span>()</span><span class="ln" data-n="37">    {</span><span class="ln hl" data-n="38">        LookAt();</span><span class="ln" data-n="39">    }</span><span class="ln" data-n="40"></span><span class="ln" data-n="41">    <span class="tk-k">private</span> <span class="tk-k">void</span> <span class="tk-f">LookAt</span>()</span><span class="ln" data-n="42">    {</span><span class="ln" data-n="43">        <span class="tk-k">if</span> (_targetTr !=<span class="tk-k">null</span>)</span><span class="ln" data-n="44">        {</span><span class="ln" data-n="45">            Vector3 vec = transform.position - _targetTr.position;</span><span class="ln hl" data-n="46">            Quaternion rot = Quaternion.LookRotation(vec);</span><span class="ln" data-n="47">            </span><span class="ln" data-n="48">            transform.rotation = rot;</span><span class="ln" data-n="49">        }</span><span class="ln" data-n="50">    }</span><span class="ln" data-n="51"></span><span class="ln" data-n="52">    <span class="tk-k">public</span> <span class="tk-k">void</span> <span class="tk-f">Setup</span>(IItemFloatingModel model, Transform <span class="tk-k">from</span>, Transform to)</span><span class="ln" data-n="53">    {</span><span class="ln" data-n="54">        transform.position = <span class="tk-k">from</span>.position + model.ParentTr.localPosition;</span><span class="ln" data-n="55">        </span><span class="ln hl" data-n="56">        <span class="tk-k">if</span> (_model == model)</span><span class="ln" data-n="57">        {</span><span class="ln" data-n="58">            <span class="tk-k">return</span>;</span><span class="ln" data-n="59">        }</span><span class="ln" data-n="60">        </span><span class="ln" data-n="61">        _model = model;</span><span class="ln" data-n="62">        iconImg.sprite = model.Icon;</span><span class="ln" data-n="63">        nameText.text = model.Name;</span><span class="ln" data-n="64">        typeText.text = model.Type;</span><span class="ln" data-n="65">        descText.text = model.Desc;</span><span class="ln" data-n="66">        effectText.text = model.Effect;</span><span class="ln" data-n="67">        </span><span class="ln" data-n="68">        _targetTr = to;</span><span class="ln" data-n="69">        </span><span class="ln" data-n="70">        LayoutRebuilder.ForceRebuildLayoutImmediate(descText.rectTransform);</span><span class="ln" data-n="71">        LayoutRebuilder.ForceRebuildLayoutImmediate(effectText.rectTransform);</span><span class="ln" data-n="72">    }</span></code></pre></div><p class="etc-code-cap">상호작용 감지에서 대상이 IItemFloatingModel 이면 표시</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/Player/Actions/PlayerInteractAction.cs#L170-L185" target="_blank" rel="noopener">Player/Actions/PlayerInteractAction.cs</a><pre><code><span class="ln" data-n="170">_focusedHash = target.gameObject.GetHashCode();</span><span class="ln" data-n="171">_focusedInteractable = target.GetComponent&lt;IInteractable&gt;();</span><span class="ln" data-n="172"></span><span class="ln" data-n="173"><span class="tk-k">if</span> (_focusedInteractable != <span class="tk-k">null</span>)</span><span class="ln" data-n="174">{</span><span class="ln" data-n="175">    InteractionUI.Show();</span><span class="ln" data-n="176"></span><span class="ln hl" data-n="177">    <span class="tk-k">if</span> (_focusedInteractable <span class="tk-k">is</span> IItemFloatingModel floatingModel)</span><span class="ln" data-n="178">    {</span><span class="ln hl" data-n="179">        ItemFloatingUI.Setup(floatingModel, target.transform, PlayerManager.Instance.MainCamera.transform);</span><span class="ln" data-n="180">        ItemFloatingUI.Show();   </span><span class="ln" data-n="181">    }</span><span class="ln" data-n="182">    <span class="tk-k">else</span></span><span class="ln" data-n="183">    {</span><span class="ln" data-n="184">        ItemFloatingUI.Hide();</span><span class="ln" data-n="185">    }</span></code></pre></div></section><section class="stage" id="related"><h3 class="stage-title"><span class="stage-no">04</span>관련 페이지</h3><ul class="etc-related"><li><a href="player-action.html">플레이어 액션: 상호작용 감지</a></li><li><a href="item.html">아이템: PassiveItem 이 정보를 제공</a></li><li><a href="weapon.html">무기 시스템: WeaponBase 가 정보를 제공</a></li></ul></section>
+            <nav class="sys-pager"><a href="utils.html">← 생산성을 올리는 유틸 기능</a><a href="item.html">아이템 (소모성, 패시브) →</a></nav>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Kim Min Soo</p>
+        </div>
+    </footer>
+    <script data-goatcounter="https://kms-web-dev.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

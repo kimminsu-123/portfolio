@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Distoria 아이템 (소모성, 패시브): 테이블의 아이템 종류에 따라 소모성, 패시브 컴포넌트를 붙여 생성. 효과는 버프 시스템이 처리.">
+    <title>아이템 (소모성, 패시브) · Distoria | 김민수</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body class="project-page">
+    <nav>
+        <div class="container">
+            <a href="../../index.html" class="nav-logo">김민수<span>Unity Client Developer</span></a>
+            <ul class="nav-links">
+                <li><a href="../../index.html#projects">프로젝트</a></li>
+                <li><a href="../../index.html#research">연구</a></li>
+                <li><a href="../../index.html#experience">경력</a></li>
+                <li><a href="../../index.html#activities">활동</a></li>
+                <li><a href="../../index.html#skills">기술</a></li>
+                <li><a href="../../index.html#contact">연락</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-main">
+        <a class="back-link" href="./#other-systems">← Distoria 기타 시스템 목록</a>
+        <article class="sys">
+            <header class="sys-header">
+                <p class="sys-project"><a href="./">로그라이크 FPS (Distoria)</a> · <a href="./#other-systems">기타 시스템</a></p>
+                <h1 class="sys-title">아이템 (소모성, 패시브)</h1>
+                <p class="etc-lead">테이블의 아이템 종류에 따라 소모성, 패시브 컴포넌트를 붙여 생성. 효과는 버프 시스템이 처리.</p>
+            </header>
+            <section class="stage" id="overview"><h3 class="stage-title"><span class="stage-no">01</span>개요</h3><ul class="etc-points"><li>아이템 프리팹에는 ItemBuilder 만 붙인다. 생성될 때 아이템 테이블에서 종류를 읽어 ConsumableItem 이나 PassiveItem 컴포넌트를 붙인다. 프리팹을 종류별로 따로 만들지 않는다.</li><li>소모성: 닿으면 바로 사용된다. 효과가 끝나면 풀로 돌아간다.</li><li>패시브: 상호작용으로 줍고 인벤토리에 남는다. 바라보면 Floating UI 로 이름, 등급, 효과를 보여준다.</li><li>효과는 직접 구현하지 않고 테이블의 효과 그룹 ID 로 버프 시스템이 만든다. 등급별 파티클, 자석 흡수(Magnetic), 저장과 불러오기를 공통으로 가진다.</li></ul></section><section class="stage" id="structure"><h3 class="stage-title"><span class="stage-no">02</span>구조</h3><table class="etc-classes"><tbody><tr><th><code>ItemBuilder</code></th><td>풀 객체. 테이블의 ItemType 으로 컴포넌트 결정</td></tr><tr><th><code>ItemBase</code></th><td>공통: 버프 묶음, 등급 파티클, 자석, 저장</td></tr><tr><th><code>ConsumableItem, PassiveItem</code></th><td>즉시 사용, 인벤토리 보관</td></tr><tr><th><code>ItemGenerator, ItemManager</code></th><td>아이템 ID 로 생성, 등급별 파티클 풀</td></tr></tbody></table></section><section class="stage" id="code"><h3 class="stage-title"><span class="stage-no">03</span>핵심 코드</h3><p class="etc-code-cap">테이블의 아이템 종류로 컴포넌트를 붙이고 버프를 구성</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/Interactables/Items/ItemBuilder.cs#L28-L45" target="_blank" rel="noopener">Interactables/Items/ItemBuilder.cs</a><pre><code><span class="ln" data-n="28"><span class="tk-k">private</span> <span class="tk-k">void</span> <span class="tk-f">InitComponents</span>()</span><span class="ln" data-n="29">{</span><span class="ln" data-n="30">    ItemData data = DatabaseManager.Instance.GetTable&lt;ItemTableSO&gt;().GetItem(ItemID);</span><span class="ln" data-n="31">    </span><span class="ln" data-n="32">    <span class="tk-k">switch</span> (data.ItemType)</span><span class="ln" data-n="33">    {</span><span class="ln" data-n="34">        <span class="tk-k">case</span> ItemType.Consumable:</span><span class="ln hl" data-n="35">            Reference = gameObject.AddComponent&lt;ConsumableItem&gt;();</span><span class="ln" data-n="36">            <span class="tk-k">break</span>;</span><span class="ln" data-n="37">        <span class="tk-k">case</span> ItemType.Passive:</span><span class="ln hl" data-n="38">            Reference = gameObject.AddComponent&lt;PassiveItem&gt;();</span><span class="ln" data-n="39">            <span class="tk-k">break</span>;</span><span class="ln" data-n="40">    }</span><span class="ln" data-n="41"></span><span class="ln" data-n="42">    gameObject.name = data.ItemName;</span><span class="ln" data-n="43"></span><span class="ln hl" data-n="44">    Reference.Setup(<span class="tk-k">this</span>);</span><span class="ln" data-n="45">}</span></code></pre></div><p class="etc-code-cap">소모성: 닿으면 사용, 효과가 끝나면 풀로 반환</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/Interactables/Items/ConsumableItem.cs#L11-L34" target="_blank" rel="noopener">Interactables/Items/ConsumableItem.cs</a><pre><code><span class="ln" data-n="11"><span class="tk-k">private</span> <span class="tk-k">void</span> <span class="tk-f">OnTriggerEnter</span>(Collider target)</span><span class="ln" data-n="12">{</span><span class="ln" data-n="13">    <span class="tk-k">if</span> (target.CompareTag(Global.PlayerTag))</span><span class="ln" data-n="14">    {</span><span class="ln" data-n="15">        Use(target.gameObject);</span><span class="ln" data-n="16">    }</span><span class="ln" data-n="17">}</span><span class="ln" data-n="18"></span><span class="ln" data-n="19"><span class="tk-k">public</span> <span class="tk-k">override</span> <span class="tk-k">void</span> <span class="tk-f">Use</span>(GameObject target)</span><span class="ln" data-n="20">{</span><span class="ln" data-n="21">    <span class="tk-k">base</span>.Use(target);</span><span class="ln" data-n="22">    </span><span class="ln" data-n="23">    <span class="tk-k">if</span> (target.TryGetComponent(<span class="tk-k">out</span> ItemHandler handler))</span><span class="ln" data-n="24">    {</span><span class="ln hl" data-n="25">        handler.InsertItem(<span class="tk-k">this</span>, <span class="tk-k">false</span>);</span><span class="ln" data-n="26">        </span><span class="ln" data-n="27">        UiManager.Instance.Get&lt;MainFightUI&gt;().ItemCollectUI.Add(RewardType.ConsumableItem, CachedBuilder.ItemID, ItemData.ItemName);</span><span class="ln" data-n="28">    }</span><span class="ln" data-n="29">}</span><span class="ln" data-n="30"></span><span class="ln" data-n="31"><span class="tk-k">public</span> <span class="tk-k">override</span> <span class="tk-k">void</span> <span class="tk-f">OnReset</span>()</span><span class="ln" data-n="32">{</span><span class="ln hl" data-n="33">    CachedBuilder.SelfReturn();</span><span class="ln" data-n="34">}</span></code></pre></div></section><section class="stage" id="related"><h3 class="stage-title"><span class="stage-no">04</span>관련 페이지</h3><ul class="etc-related"><li><a href="buff.html">버프 시스템과 발동 조건: 아이템 효과</a></li><li><a href="object-pool.html">ScriptableObject 오브젝트 풀</a></li><li><a href="floating-ui.html">Floating UI</a></li></ul></section>
+            <nav class="sys-pager"><a href="floating-ui.html">← Floating UI</a><a href="shop.html">상점 →</a></nav>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Kim Min Soo</p>
+        </div>
+    </footer>
+    <script data-goatcounter="https://kms-web-dev.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

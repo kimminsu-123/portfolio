@@ -442,3 +442,65 @@
     font-size: 0.8125rem;
     color: var(--text-muted);
 }
+
+/* ---------------- 기타 시스템 페이지 (v15) ---------------- */
+.etc-lead {
+    margin-top: 8px;
+    color: var(--text-secondary);
+}
+
+.etc-points {
+    margin: 0;
+    padding-left: 1.25em;
+    line-height: 1.8;
+}
+
+    .etc-points li + li {
+        margin-top: 6px;
+    }
+
+.etc-classes {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+}
+
+    .etc-classes th,
+    .etc-classes td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: top;
+        line-height: 1.6;
+    }
+
+    .etc-classes th {
+        width: 38%;
+        font-weight: 600;
+    }
+
+    .etc-classes code {
+        font-size: 0.875rem;
+        word-break: break-word;
+    }
+
+.etc-code-cap {
+    margin: 20px 0 8px;
+    font-weight: 600;
+}
+
+    .etc-code-cap:first-child {
+        margin-top: 0;
+    }
+
+.etc-related {
+    margin: 0;
+    padding-left: 1.25em;
+    line-height: 1.9;
+}
+
+@media (max-width: 640px) {
+    .etc-classes th {
+        width: 44%;
+    }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Distoria 크로니클용 랭킹 서버: 졸업작품 시연(크로니클)에서 이름과 생존 시간을 UDP 로 랭킹 서버에 전송.">
+    <title>크로니클용 랭킹 서버 · Distoria | 김민수</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body class="project-page">
+    <nav>
+        <div class="container">
+            <a href="../../index.html" class="nav-logo">김민수<span>Unity Client Developer</span></a>
+            <ul class="nav-links">
+                <li><a href="../../index.html#projects">프로젝트</a></li>
+                <li><a href="../../index.html#research">연구</a></li>
+                <li><a href="../../index.html#experience">경력</a></li>
+                <li><a href="../../index.html#activities">활동</a></li>
+                <li><a href="../../index.html#skills">기술</a></li>
+                <li><a href="../../index.html#contact">연락</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-main">
+        <a class="back-link" href="./#other-systems">← Distoria 기타 시스템 목록</a>
+        <article class="sys">
+            <header class="sys-header">
+                <p class="sys-project"><a href="./">로그라이크 FPS (Distoria)</a> · <a href="./#other-systems">기타 시스템</a></p>
+                <h1 class="sys-title">크로니클용 랭킹 서버</h1>
+                <p class="etc-lead">졸업작품 시연(크로니클)에서 이름과 생존 시간을 UDP 로 랭킹 서버에 전송.</p>
+            </header>
+            <section class="stage" id="overview"><h3 class="stage-title"><span class="stage-no">01</span>개요</h3><ul class="etc-points"><li>졸업작품 시연(크로니클)용. 게임이 끝나면 이름을 입력받아 게임 모드, 이름, 생존 시간을 랭킹 서버로 보낸다.</li><li>게임 쪽은 UDP 로 512바이트 패킷을 보낸다: 게임 모드(int), 이름(UTF-8, 128바이트 고정), 생존 시간(long, ticks). 전송 제한 시간은 3초.</li><li>서버 주소는 빌드 폴더의 serverinfo.ini (IP, 포트)에서 읽는다. 파일이 없으면 전송하지 않으므로 전시 PC 에서만 켜진다.</li><li>서버 프로그램은 C# WinForms 로 만들었다 (이 저장소에는 게임 쪽 코드만 있음).</li></ul></section><section class="stage" id="structure"><h3 class="stage-title"><span class="stage-no">02</span>구조</h3><table class="etc-classes"><tbody><tr><th><code>RankingServer</code></th><td>서버 정보 읽기, 패킷 직렬화와 UDP 전송</td></tr><tr><th><code>RecordRankingUI</code></th><td>이름 입력, 생존 시간 표시, 전송 후 로비로 이동</td></tr></tbody></table></section><section class="stage" id="code"><h3 class="stage-title"><span class="stage-no">03</span>핵심 코드</h3><p class="etc-code-cap">전송: 고정 길이로 직렬화해 UDP 로 보냄</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/Network/RankingServer.cs#L50-L76" target="_blank" rel="noopener">Network/RankingServer.cs</a><pre><code><span class="ln" data-n="50"><span class="tk-k">public</span> <span class="tk-k">void</span> <span class="tk-f">Send</span>(GameMode mode, <span class="tk-k">string</span> name, <span class="tk-k">long</span> ticks)</span><span class="ln" data-n="51">{</span><span class="ln" data-n="52">    <span class="tk-k">if</span> (!IsValid || mode == GameMode.None)</span><span class="ln" data-n="53">    {</span><span class="ln" data-n="54">        <span class="tk-k">return</span>;</span><span class="ln" data-n="55">    }</span><span class="ln" data-n="56">    </span><span class="ln" data-n="57">    <span class="tk-k">byte</span>[] source = <span class="tk-k">new</span> <span class="tk-k">byte</span>[<span class="tk-n">512</span>];</span><span class="ln" data-n="58">    <span class="tk-k">int</span> offset = <span class="tk-n">0</span>;</span><span class="ln" data-n="59">    </span><span class="ln" data-n="60">    <span class="tk-k">try</span></span><span class="ln" data-n="61">    {</span><span class="ln hl" data-n="62">        offset += Serialize(source, offset, (<span class="tk-k">int</span>) mode);</span><span class="ln hl" data-n="63">        offset += Serialize(source, offset, name);</span><span class="ln hl" data-n="64">        offset += Serialize(source, offset, ticks);</span><span class="ln" data-n="65"></span><span class="ln" data-n="66">        <span class="tk-c">// 타임아웃 3초</span></span><span class="ln hl" data-n="67">        _client.Client.SendTimeout = <span class="tk-n">3000</span>;</span><span class="ln hl" data-n="68">        _client.Send(source, source.Length, _serverIp, _port);</span><span class="ln" data-n="69"></span><span class="ln" data-n="70">        Logger.Log(<span class="tk-s">$&quot;RankingServer&quot;</span>, <span class="tk-s">$&quot;서버로 정상적으로 전송 되었습니다. {mode} {name} {ticks}&quot;</span>);</span><span class="ln" data-n="71">    }</span><span class="ln" data-n="72">    <span class="tk-k">catch</span> (Exception e)</span><span class="ln" data-n="73">    {</span><span class="ln" data-n="74">        Logger.LogException(e);</span><span class="ln" data-n="75">    }</span><span class="ln" data-n="76">}</span></code></pre></div></section>
+            <nav class="sys-pager"><a href="file-logger.html">← 파일 로그</a><span></span></nav>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Kim Min Soo</p>
+        </div>
+    </footer>
+    <script data-goatcounter="https://kms-web-dev.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

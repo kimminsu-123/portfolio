@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Distoria ScriptableObject 오브젝트 풀: 프리팹과 풀 크기를 SO 에 두고, 꺼낸 객체가 원래 풀로 스스로 반환. 총알, 무기, 이펙트, UI 에서 사용.">
+    <title>ScriptableObject 오브젝트 풀 · Distoria | 김민수</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body class="project-page">
+    <nav>
+        <div class="container">
+            <a href="../../index.html" class="nav-logo">김민수<span>Unity Client Developer</span></a>
+            <ul class="nav-links">
+                <li><a href="../../index.html#projects">프로젝트</a></li>
+                <li><a href="../../index.html#research">연구</a></li>
+                <li><a href="../../index.html#experience">경력</a></li>
+                <li><a href="../../index.html#activities">활동</a></li>
+                <li><a href="../../index.html#skills">기술</a></li>
+                <li><a href="../../index.html#contact">연락</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-main">
+        <a class="back-link" href="./#other-systems">← Distoria 기타 시스템 목록</a>
+        <article class="sys">
+            <header class="sys-header">
+                <p class="sys-project"><a href="./">로그라이크 FPS (Distoria)</a> · <a href="./#other-systems">기타 시스템</a></p>
+                <h1 class="sys-title">ScriptableObject 오브젝트 풀</h1>
+                <p class="etc-lead">프리팹과 풀 크기를 SO 에 두고, 꺼낸 객체가 원래 풀로 스스로 반환. 총알, 무기, 이펙트, UI 에서 사용.</p>
+            </header>
+            <section class="stage" id="overview"><h3 class="stage-title"><span class="stage-no">01</span>개요</h3><ul class="etc-points"><li>풀 설정을 ScriptableObject(ObjectPoolSO)에 둔다: 원본 프리팹, 처음 만들 개수, 모자랄 때 늘릴 개수. 풀마다 에셋 하나라 Inspector 에서 크기를 조정한다.</li><li>씬의 PoolObjContainer 가 시작할 때 풀을 채우고, 파괴될 때 비운다.</li><li>꺼낼 때 비어 있으면 정해진 개수만큼 늘린다. 꺼낸 객체는 자기가 나온 풀을 기억하고(SetOriginPool), 다 쓰면 SelfReturn 으로 돌아간다. 사용하는 쪽은 어느 풀인지 몰라도 된다.</li><li>Generator&lt;TKey, TValue&gt; 는 키(무기 ID, 아이템 ID 등)로 풀을 찾는 사전을 더해 무기, 아이템 생성에 쓴다.</li><li>PoolObjMonoBehaviour 를 상속한 클래스 10개 (총알, 무기, 아이템, 이펙트, 트레이서, 미니맵, UI 요소 등).</li></ul></section><section class="stage" id="structure"><h3 class="stage-title"><span class="stage-no">02</span>구조</h3><table class="etc-classes"><tbody><tr><th><code>ObjectPoolSO</code></th><td>풀 설정과 큐. Get, GetSafe, ReturnQueue, Clear</td></tr><tr><th><code>IPoolObj, PoolObjMonoBehaviour</code></th><td>풀 객체 공통 동작. 원래 풀 기억, SelfReturn</td></tr><tr><th><code>PoolObjContainer</code></th><td>씬에서 풀 초기화와 정리</td></tr><tr><th><code>Generator&lt;TKey, TValue&gt;</code></th><td>키로 풀을 찾아 꺼내는 생성기</td></tr></tbody></table></section><section class="stage" id="code"><h3 class="stage-title"><span class="stage-no">03</span>핵심 코드</h3><p class="etc-code-cap">꺼내기와 반환: 비면 addSize 만큼 늘리고, 반환할 때 기본 부모 아래로 돌려 비활성화</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/ScriptableObjects/Pool/ObjectPoolSO.cs#L43-L106" target="_blank" rel="noopener">ScriptableObjects/Pool/ObjectPoolSO.cs</a><pre><code><span class="ln" data-n="43"><span class="tk-k">public</span> T Get&lt;T&gt;(Transform parent) <span class="tk-k">where</span> T : class, IPoolObj</span><span class="ln" data-n="44">{</span><span class="ln" data-n="45">    <span class="tk-k">if</span> (IsEmpty)</span><span class="ln" data-n="46">    {</span><span class="ln hl" data-n="47">        ExpendPool(addSize);</span><span class="ln" data-n="48">    }</span><span class="ln" data-n="49"></span><span class="ln" data-n="50">    IPoolObj obj = _poolQueue.Dequeue();</span><span class="ln" data-n="51">    obj.SetParent(parent);</span><span class="ln" data-n="52">    obj.SetPosition(Vector3.zero, Space.Self);</span><span class="ln" data-n="53">    obj.SetRotation(Quaternion.identity, Space.Self);</span><span class="ln" data-n="54">    obj.Active();</span><span class="ln hl" data-n="55">    obj.OnGet();</span><span class="ln" data-n="56"></span><span class="ln" data-n="57">    <span class="tk-k">return</span> obj <span class="tk-k">as</span> T;</span><span class="ln" data-n="58">}</span><span class="ln gap" data-n="">...</span><span class="ln" data-n="96"><span class="tk-k">public</span> <span class="tk-k">void</span> <span class="tk-f">ReturnQueue</span>(IPoolObj obj)</span><span class="ln" data-n="97">{</span><span class="ln hl" data-n="98">    obj.OnRelease();</span><span class="ln" data-n="99">    </span><span class="ln" data-n="100">    obj.SetParent(_defaultParent);</span><span class="ln" data-n="101">    obj.SetPosition(Vector3.zero, Space.Self);</span><span class="ln" data-n="102">    obj.SetRotation(Quaternion.identity, Space.Self);</span><span class="ln" data-n="103">    obj.Inactive();</span><span class="ln" data-n="104"></span><span class="ln hl" data-n="105">    _poolQueue.Enqueue(obj);</span><span class="ln" data-n="106">}</span></code></pre></div><p class="etc-code-cap">꺼낸 객체가 원래 풀로 스스로 돌아감</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/Core/Pool/PoolObjMonoBehaviour.cs#L19-L30" target="_blank" rel="noopener">Core/Pool/PoolObjMonoBehaviour.cs</a><pre><code><span class="ln" data-n="19"><span class="tk-k">public</span> <span class="tk-k">void</span> <span class="tk-f">SetOriginPool</span>(ObjectPoolSO source)</span><span class="ln" data-n="20">{</span><span class="ln" data-n="21">    _source = source;</span><span class="ln" data-n="22">}</span><span class="ln" data-n="23"></span><span class="ln" data-n="24"><span class="tk-k">public</span> <span class="tk-k">void</span> <span class="tk-f">SelfReturn</span>()</span><span class="ln" data-n="25">{</span><span class="ln" data-n="26">    <span class="tk-k">if</span> (_source != <span class="tk-k">null</span>)</span><span class="ln" data-n="27">    {</span><span class="ln hl" data-n="28">        _source.ReturnQueue(<span class="tk-k">this</span>);</span><span class="ln" data-n="29">    }</span><span class="ln" data-n="30">}</span></code></pre></div><p class="etc-code-cap">Generator: 키로 풀을 찾아 꺼내고 원래 풀을 기록</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/Utils/Generators/Generator.cs#L43-L50" target="_blank" rel="noopener">Utils/Generators/Generator.cs</a><pre><code><span class="ln" data-n="43"><span class="tk-k">public</span> TValue <span class="tk-f">GetValue</span>(TKey key, Transform parent)</span><span class="ln" data-n="44">{</span><span class="ln" data-n="45">    ObjectPoolSO so = _dictionary[key];</span><span class="ln" data-n="46">    TValue <span class="tk-k">value</span> = so.Get&lt;TValue&gt;(parent);</span><span class="ln hl" data-n="47">    <span class="tk-k">value</span>.SetOriginPool(so);</span><span class="ln" data-n="48">    </span><span class="ln" data-n="49">    <span class="tk-k">return</span> <span class="tk-k">value</span>;</span><span class="ln" data-n="50">}</span></code></pre></div></section><section class="stage" id="related"><h3 class="stage-title"><span class="stage-no">04</span>관련 페이지</h3><ul class="etc-related"><li><a href="weapon.html">무기 시스템: Generator 로 총기, 탄창, 총알 생성</a></li><li><a href="monster-spawner.html">몬스터 스포너: 몬스터 풀 사용</a></li></ul></section>
+            <nav class="sys-pager"><a href="player-action.html">← 플레이어 액션</a><a href="utils.html">생산성을 올리는 유틸 기능 →</a></nav>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Kim Min Soo</p>
+        </div>
+    </footer>
+    <script data-goatcounter="https://kms-web-dev.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

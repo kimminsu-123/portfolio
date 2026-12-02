@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Distoria 파일 로그: Unity 로그를 종류별로 모아 백그라운드 스레드가 날짜별 파일로 기록.">
+    <title>파일 로그 · Distoria | 김민수</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body class="project-page">
+    <nav>
+        <div class="container">
+            <a href="../../index.html" class="nav-logo">김민수<span>Unity Client Developer</span></a>
+            <ul class="nav-links">
+                <li><a href="../../index.html#projects">프로젝트</a></li>
+                <li><a href="../../index.html#research">연구</a></li>
+                <li><a href="../../index.html#experience">경력</a></li>
+                <li><a href="../../index.html#activities">활동</a></li>
+                <li><a href="../../index.html#skills">기술</a></li>
+                <li><a href="../../index.html#contact">연락</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-main">
+        <a class="back-link" href="./#other-systems">← Distoria 기타 시스템 목록</a>
+        <article class="sys">
+            <header class="sys-header">
+                <p class="sys-project"><a href="./">로그라이크 FPS (Distoria)</a> · <a href="./#other-systems">기타 시스템</a></p>
+                <h1 class="sys-title">파일 로그</h1>
+                <p class="etc-lead">Unity 로그를 종류별로 모아 백그라운드 스레드가 날짜별 파일로 기록.</p>
+            </header>
+            <section class="stage" id="overview"><h3 class="stage-title"><span class="stage-no">01</span>개요</h3><ul class="etc-points"><li>빌드에서 남는 로그를 파일로 모으기 위한 기능. Application.logMessageReceivedThreaded 로 로그를 받아 종류(Error, Assert, Warning, Log, Exception)별 목록에 쌓는다.</li><li>백그라운드 스레드가 500ms 마다 종류별 폴더의 날짜 파일에 이어 쓴다. 파일이 5MB 를 넘으면 비운다. 메인 스레드는 목록에 넣기만 한다.</li><li>공용 Logger 는 ENABLE_DEBUG 가 있으면 Unity 콘솔로, 없으면 파일 로그로 보낸다.</li><li>현재 저장소 코드에서는 Initialize 와 OnDestroy 첫 줄의 return 으로 꺼 두었다.</li></ul></section><section class="stage" id="structure"><h3 class="stage-title"><span class="stage-no">02</span>구조</h3><table class="etc-classes"><tbody><tr><th><code>FileLoggerManager</code></th><td>로그 수집, 쓰기 스레드, 종료 시 남은 로그 기록</td></tr><tr><th><code>Logger</code></th><td>공용 로그 함수. 디버그 빌드와 아닌 빌드의 출력 대상 분기</td></tr></tbody></table></section><section class="stage" id="code"><h3 class="stage-title"><span class="stage-no">03</span>핵심 코드</h3><p class="etc-code-cap">수집과 쓰기 스레드 (현재는 첫 줄 return 으로 꺼져 있음)</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/Core/Managers/FileLoggerManager.cs#L42-L128" target="_blank" rel="noopener">Core/Managers/FileLoggerManager.cs</a><pre><code><span class="ln" data-n="42"><span class="tk-k">protected</span> <span class="tk-k">override</span> <span class="tk-k">void</span> <span class="tk-f">Initialize</span>()</span><span class="ln" data-n="43">{</span><span class="ln" data-n="44">    <span class="tk-c">// 사용하지 않음</span></span><span class="ln" data-n="45">    <span class="tk-k">return</span>;</span><span class="ln" data-n="46">    </span><span class="ln" data-n="47">    CreateDirectories();</span><span class="ln" data-n="48">    </span><span class="ln hl" data-n="49">    Application.logMessageReceivedThreaded += CaptureLogs;</span><span class="ln" data-n="50">    </span><span class="ln" data-n="51">    _logDict = <span class="tk-k">new</span> ConcurrentDictionary&lt;LogType, List&lt;Log&gt;&gt;();</span><span class="ln" data-n="52">    _logDict.TryAdd(LogType.Error, <span class="tk-k">new</span> List&lt;Log&gt;(<span class="tk-n">100</span>));</span><span class="ln" data-n="53">    _logDict.TryAdd(LogType.Assert, <span class="tk-k">new</span> List&lt;Log&gt;(<span class="tk-n">100</span>));</span><span class="ln" data-n="54">    _logDict.TryAdd(LogType.Warning, <span class="tk-k">new</span> List&lt;Log&gt;(<span class="tk-n">100</span>));</span><span class="ln" data-n="55">    _logDict.TryAdd(LogType.Log, <span class="tk-k">new</span> List&lt;Log&gt;(<span class="tk-n">100</span>));</span><span class="ln" data-n="56">    _logDict.TryAdd(LogType.Exception, <span class="tk-k">new</span> List&lt;Log&gt;(<span class="tk-n">100</span>));</span><span class="ln" data-n="57">    </span><span class="ln" data-n="58">    _listLock = <span class="tk-k">new</span> <span class="tk-k">object</span>();</span><span class="ln" data-n="59">    _tokenSource = <span class="tk-k">new</span> CancellationTokenSource();</span><span class="ln hl" data-n="60">    _worker = <span class="tk-k">new</span> Thread(ProcessWriteToFile);</span><span class="ln" data-n="61">    _worker.IsBackground = <span class="tk-k">true</span>;</span><span class="ln" data-n="62">    _worker.Start();</span><span class="ln" data-n="63">}</span><span class="ln gap" data-n="">...</span><span class="ln" data-n="111"><span class="tk-k">private</span> <span class="tk-k">void</span> <span class="tk-f">ProcessWriteToFile</span>()</span><span class="ln" data-n="112">{</span><span class="ln" data-n="113">    <span class="tk-k">while</span> (<span class="tk-k">true</span>)</span><span class="ln" data-n="114">    {</span><span class="ln hl" data-n="115">        Thread.Sleep(ThreadInterval);</span><span class="ln" data-n="116"></span><span class="ln" data-n="117">        <span class="tk-k">if</span> (_tokenSource.IsCancellationRequested)</span><span class="ln" data-n="118">        {</span><span class="ln" data-n="119">            <span class="tk-k">break</span>;</span><span class="ln" data-n="120">        }</span><span class="ln" data-n="121"></span><span class="ln" data-n="122">        WriteErrorLogs();</span><span class="ln" data-n="123">        WriteAssertLogs();</span><span class="ln" data-n="124">        WriteWarningLogs();</span><span class="ln" data-n="125">        WriteLogs();</span><span class="ln" data-n="126">        WriteExceptionLogs();</span><span class="ln" data-n="127">    }</span><span class="ln" data-n="128">}</span></code></pre></div><p class="etc-code-cap">Logger: ENABLE_DEBUG 여부로 출력 대상 분기</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/Utils/Logger.cs#L11-L18" target="_blank" rel="noopener">Utils/Logger.cs</a><pre><code><span class="ln" data-n="11">        <span class="tk-k">public</span> <span class="tk-k">static</span> <span class="tk-k">void</span> <span class="tk-f">Log</span>(<span class="tk-k">string</span> title, <span class="tk-k">string</span> msg)</span><span class="ln" data-n="12">        {</span><span class="ln" data-n="13"><span class="tk-c">#</span><span class="tk-c">if</span><span class="tk-c"> ENABLE_DEBUG</span></span><span class="ln hl" data-n="14">            Debug.Log(<span class="tk-s">$&quot;[{title}] : {msg}&quot;</span>);</span><span class="ln" data-n="15"><span class="tk-c">#</span><span class="tk-c">else</span></span><span class="ln hl" data-n="16">            FileLoggerManager.Instance.CaptureLogs(<span class="tk-s">$&quot;[{title}] : {msg}&quot;</span>, <span class="tk-s">&quot;NON-STACKTRACE&quot;</span>, LogType.Log);</span><span class="ln" data-n="17"><span class="tk-c">#</span><span class="tk-c">endif</span></span><span class="ln" data-n="18">        }</span></code></pre></div></section>
+            <nav class="sys-pager"><a href="quest.html">← 퀘스트</a><a href="ranking-server.html">크로니클용 랭킹 서버 →</a></nav>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Kim Min Soo</p>
+        </div>
+    </footer>
+    <script data-goatcounter="https://kms-web-dev.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

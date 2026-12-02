@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Distoria 상점: 보상 그룹에서 상품을 무작위로 구성. 퀘스트를 클리어하면 보상 상품을 추가.">
+    <title>상점 · Distoria | 김민수</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body class="project-page">
+    <nav>
+        <div class="container">
+            <a href="../../index.html" class="nav-logo">김민수<span>Unity Client Developer</span></a>
+            <ul class="nav-links">
+                <li><a href="../../index.html#projects">프로젝트</a></li>
+                <li><a href="../../index.html#research">연구</a></li>
+                <li><a href="../../index.html#experience">경력</a></li>
+                <li><a href="../../index.html#activities">활동</a></li>
+                <li><a href="../../index.html#skills">기술</a></li>
+                <li><a href="../../index.html#contact">연락</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-main">
+        <a class="back-link" href="./#other-systems">← Distoria 기타 시스템 목록</a>
+        <article class="sys">
+            <header class="sys-header">
+                <p class="sys-project"><a href="./">로그라이크 FPS (Distoria)</a> · <a href="./#other-systems">기타 시스템</a></p>
+                <h1 class="sys-title">상점</h1>
+                <p class="etc-lead">보상 그룹에서 상품을 무작위로 구성. 퀘스트를 클리어하면 보상 상품을 추가.</p>
+            </header>
+            <section class="stage" id="overview"><h3 class="stage-title"><span class="stage-no">01</span>개요</h3><ul class="etc-points"><li>상점에 처음 들어갈 때 상점마다 정한 보상 그룹에서 상품을 무작위로 뽑아 구성한다.</li><li>현재 퀘스트를 클리어한 뒤 상점에 오면 퀘스트 보상 상품을 추가로 진열한다. 이미 받은 고유 보상은 빈 칸으로 둔다.</li><li>들어가면 플레이어 행동을 모두 막고(BlockAllActions) 커서를 풀며, 나가면 되돌린다.</li><li>보유 골드는 UniRx 로 구독해 바뀔 때마다 상점 UI 를 갱신한다. 구매하면 보상 시스템(RewardManager)으로 바로 지급한다.</li></ul></section><section class="stage" id="structure"><h3 class="stage-title"><span class="stage-no">02</span>구조</h3><table class="etc-classes"><tbody><tr><th><code>ShopEntry</code></th><td>상점 상호작용, 상품 구성, 퀘스트 보상 추가</td></tr><tr><th><code>ShopManager</code></th><td>입장과 퇴장 처리, 구매 처리</td></tr><tr><th><code>ShopUI, ProductSlotUI, ProductDetailUI</code></th><td>상품 목록, 슬롯, 상세 정보</td></tr></tbody></table></section><section class="stage" id="code"><h3 class="stage-title"><span class="stage-no">03</span>핵심 코드</h3><p class="etc-code-cap">처음 들어갈 때 보상 그룹에서 상품을 무작위로 구성</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/Interactables/Shop/ShopEntry.cs#L91-L109" target="_blank" rel="noopener">Interactables/Shop/ShopEntry.cs</a><pre><code><span class="ln" data-n="91"><span class="tk-k">private</span> <span class="tk-k">void</span> <span class="tk-f">Initialize</span>()</span><span class="ln" data-n="92">{</span><span class="ln" data-n="93">    _cachedProducts.Title = title;</span><span class="ln" data-n="94">    _cachedProducts.Description = description;</span><span class="ln" data-n="95">    <span class="tk-k">for</span> (<span class="tk-k">int</span> i = <span class="tk-n">0</span>; i &lt; rewardGroupIds.Length; i++)</span><span class="ln" data-n="96">    {</span><span class="ln hl" data-n="97">        RewardData data = RewardManager.Instance.GetRandomizedReward(rewardGroupIds[i]);</span><span class="ln" data-n="98">        <span class="tk-k">if</span> (data != <span class="tk-k">null</span>)</span><span class="ln" data-n="99">        {</span><span class="ln" data-n="100">            _cachedProducts.ProductRows.Add(CreateProduct(data));   </span><span class="ln" data-n="101">        }</span><span class="ln" data-n="102">        <span class="tk-k">else</span></span><span class="ln" data-n="103">        {</span><span class="ln" data-n="104">            _cachedProducts.ProductRows.Add(<span class="tk-k">null</span>);</span><span class="ln" data-n="105">        }</span><span class="ln" data-n="106">    }</span><span class="ln" data-n="107">    </span><span class="ln" data-n="108">    _isInitialized = <span class="tk-k">true</span>;</span><span class="ln" data-n="109">}</span></code></pre></div><p class="etc-code-cap">입장: 행동 차단, 골드 구독, UI 표시</p><div class="code"><a class="code-file" href="https://github.com/kimminsu-123/portfolio_sourcecode_distoria/blob/e647b4c367b16d7161c65cc8e5267385a1404622/01_Scripts/Core/Managers/ShopManager.cs#L19-L35" target="_blank" rel="noopener">Core/Managers/ShopManager.cs</a><pre><code><span class="ln" data-n="19"><span class="tk-k">public</span> <span class="tk-k">void</span> <span class="tk-f">Enter</span>(GameObject buyer, ShopEntryData data, <span class="tk-k">int</span> cameraHash)</span><span class="ln" data-n="20">{</span><span class="ln" data-n="21">    _cachedBuyer = buyer;</span><span class="ln" data-n="22">    </span><span class="ln" data-n="23">    IActionable actionable = buyer.GetComponent&lt;IActionable&gt;();</span><span class="ln hl" data-n="24">    actionable?.BlockAllActions();</span><span class="ln" data-n="25"></span><span class="ln hl" data-n="26">    _goldSubscription = PlayerCurrencyManager.Instance.Gold.Subscribe(ShopUI.UpdateUI);</span><span class="ln" data-n="27">    </span><span class="ln" data-n="28">    ShopUI.onSuccessPurchase.AddListener(OnSuccessPurchase);</span><span class="ln" data-n="29">    ShopUI.Setup(data);</span><span class="ln" data-n="30">    ShopUI.Show();</span><span class="ln" data-n="31">    </span><span class="ln" data-n="32">    PlayerManager.Instance.PlayerUI.SetActive(<span class="tk-k">false</span>);</span><span class="ln" data-n="33">    CursorHandler.UnLock();</span><span class="ln" data-n="34">    <span class="tk-c">//CameraManager.Instance.ChangeCameraGroup(CamGroupType.Shop, cameraHash);</span></span><span class="ln" data-n="35">}</span></code></pre></div></section><section class="stage" id="related"><h3 class="stage-title"><span class="stage-no">04</span>관련 페이지</h3><ul class="etc-related"><li><a href="quest.html">퀘스트: 클리어 보상이 상점에 진열</a></li><li><a href="player-action.html">플레이어 액션: 상점 상호작용</a></li></ul></section>
+            <nav class="sys-pager"><a href="item.html">← 아이템 (소모성, 패시브)</a><a href="quest.html">퀘스트 →</a></nav>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Kim Min Soo</p>
+        </div>
+    </footer>
+    <script data-goatcounter="https://kms-web-dev.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
