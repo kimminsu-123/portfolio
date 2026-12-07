@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="김민수 포트폴리오: ReflectProbe, IL Emit 기반 Reflection 가속 라이브러리">
+    <title>ReflectProbe | 김민수</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body class="project-page">
+    <nav>
+        <div class="container">
+            <a href="../../index.html" class="nav-logo">김민수<span>Unity Client Developer</span></a>
+            <ul class="nav-links">
+                <li><a href="../../index.html#projects">프로젝트</a></li>
+                <li><a href="../../index.html#research">연구</a></li>
+                <li><a href="../../index.html#experience">경력</a></li>
+                <li><a href="../../index.html#activities">활동</a></li>
+                <li><a href="../../index.html#skills">기술</a></li>
+                <li><a href="../../index.html#contact">연락</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container project-main">
+        <a class="back-link" href="../../index.html#projects">← 프로젝트 목록</a>
+        <article class="project-sheet">
+            <header class="modal-header">
+                <h1 class="modal-title">ReflectProbe</h1>
+                <p class="modal-subtitle">IL Emit 기반 Reflection 가속 라이브러리 (NuGet 배포)</p>
+                <div class="modal-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">기간</span>
+                        <span class="meta-value num">2026.10 - 2026.12</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">플랫폼</span>
+                        <span class="meta-value">.NET (netstandard2.1, net8.0), Unity</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">팀 구성</span>
+                        <span class="meta-value">1명 (개인 프로젝트)</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">배포</span>
+                        <span class="meta-value">NuGet 1.0.1, MIT</span>
+                    </div>
+                </div>
+            </header>
+            <div class="modal-body">
+        <div class="modal-section">
+            <h3 class="modal-section-title">프로젝트 개요</h3>
+            <div class="overview-content">
+                <p style="line-height: 1.8; color: var(--text-secondary); margin-bottom: 1rem;">런타임에 알게 된 이름으로 필드와 프로퍼티를 읽고 쓰고, 생성자와 메서드를 호출하는 IL Emit 기반 Reflection 가속 라이브러리입니다. FastMember 를 참고해 만들었고 NuGet 에 배포했습니다 (dotnet add package ReflectProbe).</p>
+                <p style="line-height: 1.8; color: var(--text-secondary); margin-bottom: 1rem;">타입마다 접근자를 한 번 만들어 두고 재사용합니다. 이름 기반, 인덱스 기반, 강타입 세 가지 방식으로 접근할 수 있고, 가장 이득이 큰 것은 박싱 없는 강타입 접근자입니다.</p>
+            </div>
+        </div>
+        <div class="modal-section">
+            <h3 class="modal-section-title">핵심 설계</h3>
+            <div class="responsibility-list">
+                <div class="responsibility-item">
+                    <div class="responsibility-title">1. IL Emit 접근자</div>
+                    <div class="responsibility-description">타입과 범위마다 TypeProbe 를 하나만 만들어 재사용합니다. 이름과 인덱스 기반 접근은 IL switch 로, 강타입 Getter, Setter, Factory, Invoker 는 전용 IL 로 만듭니다. struct 는 RefSetter 로 원본을 바꿉니다.</div>
+                </div>
+                <div class="responsibility-item">
+                    <div class="responsibility-title">2. 세 가지 접근 방식</div>
+                    <div class="responsibility-description">이름 기반 probe[obj, &quot;name&quot;] 은 private 필드와 부모 멤버까지 다루고, 인덱스 기반은 이름 검색을 한 번만 합니다. 강타입 Getter&lt;T&gt; 는 박싱이 없어 반환된 델리게이트를 보관해서 씁니다.</div>
+                </div>
+                <div class="responsibility-item">
+                    <div class="responsibility-title">3. AOT 환경 폴백</div>
+                    <div class="responsibility-description">동적 코드 생성이 안 되는 환경(IL2CPP, NativeAOT)에서는 Reflection 폴백으로 자동 전환합니다. Unity WebGL(IL2CPP) 과 Unity Mono 에디터에서 확인했고, NativeAOT 는 확인하지 않았습니다.</div>
+                </div>
+                <div class="responsibility-item">
+                    <div class="responsibility-title">4. 테스트와 벤치마크</div>
+                    <div class="responsibility-description">xUnit 테스트를 Emit 과 Reflection 폴백 두 모드로, net8.0 과 netstandard2.1 에서 실행합니다 (4회). BenchmarkDotNet 으로 Reflection, FastMember 와 비교했습니다.</div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-section">
+            <h3 class="modal-section-title">벤치마크</h3>
+            <div class="media-gallery">
+                <figure class="media-item">
+                    <img src="img/bench-hit-read-light.svg" alt="ReflectProbe 강타입 1.30ns 0B, 인덱스 5.43ns, 이름 7.89ns, FieldInfo.GetValue 6.43ns, FastMember 8.03ns" loading="lazy">
+                    <figcaption style="margin-top: .5rem; color: var(--text-secondary); font-size: .9rem;">값 읽기 1번 (int 필드, 접근자는 미리 만들어 둠)</figcaption>
+                </figure>
+                <figure class="media-item">
+                    <img src="img/bench-creation-light.svg" alt="생성 ReflectProbe 19.3µs, FastMember 217.3µs. 생성과 첫 읽기 ReflectProbe 이름 199.0µs, 강타입 65.1µs, FastMember 350.3µs" loading="lazy">
+                    <figcaption style="margin-top: .5rem; color: var(--text-secondary); font-size: .9rem;">타입마다 처음 한 번 드는 비용 (필드 4개 타입)</figcaption>
+                </figure>
+                <figure class="media-item">
+                    <img src="img/bench-workload-light.svg" alt="Reflection 대비 객체 덤프 ReflectProbe 0.91배, 값 감시 0.81배, 멤버 목록 캐싱 Reflection 0.79배" loading="lazy">
+                    <figcaption style="margin-top: .5rem; color: var(--text-secondary); font-size: .9rem;">실제 워크로드 (public 모델)</figcaption>
+                </figure>
+            </div>
+            <ul style="line-height: 1.8; color: var(--text-secondary); margin-top: 1rem; padding-left: 1.2rem;">
+                <li>이득이 큰 것은 강타입 접근자입니다. 이름 기반은 미리 찾아 둔 FieldInfo 보다 빠르지 않습니다.</li>
+                <li>강타입이 Reflection 보다 이득이 되려면 한 멤버를 약 1만 2천에서 1만 5천 번 넘게 읽어야 합니다 (생성 비용 포함).</li>
+                <li>측정 환경: i3-12100F, .NET 10.0.11, BenchmarkDotNet 0.15.8. 전체 결과는 저장소 docs/benchmarks.md.</li>
+            </ul>
+        </div>
+        <div class="modal-section">
+            <h3 class="modal-section-title">기술 스택</h3>
+            <div class="tech-stack-list">
+                <span class="tech-item">C#</span>
+                <span class="tech-item">.NET</span>
+                <span class="tech-item">IL Emit</span>
+                <span class="tech-item">xUnit</span>
+                <span class="tech-item">BenchmarkDotNet</span>
+                <span class="tech-item">NuGet</span>
+                <span class="tech-item">Unity (IL2CPP, Mono)</span>
+            </div>
+        </div>
+        <div class="modal-section">
+            <h3 class="modal-section-title">링크</h3>
+            <div class="modal-links">
+                <a href="https://github.com/kimminsu-123/ReflectProbe" class="modal-btn modal-btn-primary" target="_blank" rel="noopener">GitHub 저장소</a>
+                <a href="https://www.nuget.org/packages/ReflectProbe" class="modal-btn" target="_blank" rel="noopener">NuGet 패키지</a>
+            </div>
+        </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Kim Min Soo</p>
+        </div>
+    </footer>
+    <script data-goatcounter="https://kms-web-dev.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
