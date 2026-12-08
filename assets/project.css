@@ -838,3 +838,21 @@
             border-bottom: 0;
         }
 }
+
+/* 2026-12-08 모바일: 클래스 표의 긴 이름이 좁은 칸에서 단어 중간에 끊겨, 이름과 설명을 위아래로 쌓음 */
+@media (max-width: 640px) {
+    .etc-classes tr:not(.sd-group) th,
+    .etc-classes tr:not(.sd-group) td {
+        display: block;
+        width: auto;
+    }
+
+    .etc-classes tr:not(.sd-group) th {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .etc-classes tr:not(.sd-group) td {
+        padding-top: 2px;
+    }
+}
