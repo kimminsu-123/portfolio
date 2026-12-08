@@ -50,6 +50,40 @@
                 </div>
             </header>
             <div class="modal-body">
+        <div class="modal-section" id="systems">
+            <h3 class="modal-section-title">시스템 상세</h3>
+            <p class="system-intro">시스템마다 개요, 구조와 흐름, 설계 포인트, 핵심 코드 순서로 정리했습니다. 코드는 공개 저장소의 실제 줄로 연결됩니다.</p>
+            <div class="system-grid">
+                <a class="system-card" href="spine-sound-tool.html">
+                    <span class="system-card-title">Spine 애니메이션과 사운드 연결 툴</span>
+                    <span class="system-card-desc">애니메이션의 정규화 시간에 이벤트와 사운드를 연결하는 Custom Inspector. 기획과 아트가 코드 수정 없이 타이밍을 조절.</span>
+                </a>
+                <a class="system-card" href="fsm.html">
+                    <span class="system-card-title">FSM 을 활용한 Entity</span>
+                    <span class="system-card-desc">상태와 전이 조건을 등록하면 StateMachine 이 조건을 검사해 상태를 바꿈. 플레이어, 몬스터, 보스가 같은 FSM 사용.</span>
+                </a>
+                <a class="system-card" href="object-pool.html">
+                    <span class="system-card-title">ScriptableObject 오브젝트 풀</span>
+                    <span class="system-card-desc">프리팹과 개수를 SO 에 두고 Queue 로 꺼내고 돌려받음. 비면 정해진 만큼 늘리고, 씬을 바꿀 때 스스로 반환.</span>
+                </a>
+                <a class="system-card" href="parry.html">
+                    <span class="system-card-title">패링 시스템</span>
+                    <span class="system-card-desc">방어 키를 누른 뒤 프레임 수로 지연, 패링, 방어 구간을 나누고, 그 프레임의 공격 판정을 Physics2D 로 확인.</span>
+                </a>
+                <a class="system-card" href="groggy.html">
+                    <span class="system-card-title">패링으로 인한 몬스터 그로기</span>
+                    <span class="system-card-desc">그로기 시작, 반복, 끝 애니메이션을 이어 재생하는 GroggyHandler. 일반 몬스터와 보스 패턴이 같은 컴포넌트 사용.</span>
+                </a>
+                <a class="system-card" href="multi-scene.html">
+                    <span class="system-card-title">다중 씬 관리</span>
+                    <span class="system-card-desc">처음 씬은 남겨 두고 스테이지 씬만 Additive 로 비동기 교체. 로딩 전후로 플레이어 위치, 입력, 저장, 이벤트 처리.</span>
+                </a>
+                <a class="system-card" href="utils.html">
+                    <span class="system-card-title">그 외 유틸리티</span>
+                    <span class="system-card-desc">사운드 출력용 Speaker 풀, 시간과 프레임 타이머, Spine 과 Transform 확장 메서드, 가중치 랜덤.</span>
+                </a>
+            </div>
+        </div>
         <div class="modal-section">
             <h3 class="modal-section-title">
                 게임 플레이 영상
@@ -245,8 +279,8 @@
                 <a href="https://www.youtube.com/watch?v=UQihDznK2fs" class="modal-btn modal-btn-secondary" target="_blank" onclick="event.stopPropagation();">
                     YouTube 플레이 영상
                 </a>
-                <a href="../../Deducking Source Codes.zip" class="modal-btn modal-btn-code" download onclick="event.stopPropagation();">
-                    소스 코드 다운로드
+                <a href="https://github.com/kimminsu-123/portfolio_sourcecode_deducking" class="modal-btn modal-btn-code" target="_blank" rel="noopener" onclick="event.stopPropagation();">
+                    소스 코드 (GitHub)
                 </a>
             </div>
         </div>
