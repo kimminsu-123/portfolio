@@ -50,6 +50,36 @@
                 </div>
             </header>
             <div class="modal-body">
+        <div class="modal-section" id="systems">
+            <h3 class="modal-section-title">시스템 상세</h3>
+            <p class="system-intro">시스템마다 개요, 구조와 흐름, 설계 포인트, 핵심 코드 순서로 정리했습니다. 코드는 Client, Server 공개 저장소의 실제 줄로 연결됩니다.</p>
+            <div class="system-grid">
+                <a class="system-card" href="udp-server.html">
+                    <span class="system-card-title">UDP 오퍼레이션 서버와 세션</span>
+                    <span class="system-card-desc">C# 콘솔 UDP 서버. 비동기 수신과 큐 기반 송신을 기본 클래스에 두고, 상속한 서버는 패킷 종류별 처리만. 세션은 ConcurrentDictionary.</span>
+                </a>
+                <a class="system-card" href="packet.html">
+                    <span class="system-card-title">패킷과 직렬화</span>
+                    <span class="system-card-desc">헤더와 본문으로 나눈 패킷. 데이터, 직렬화, 패킷 클래스를 나누고 서버와 클라이언트가 같은 코드를 씀.</span>
+                </a>
+                <a class="system-card" href="client-network.html">
+                    <span class="system-card-title">클라이언트 네트워크와 게임 흐름</span>
+                    <span class="system-card-desc">송수신 스레드를 가진 Network 와, 받은 패킷을 이벤트로만 알리는 NetworkManager. 접속, 시작, 골인, 종료 흐름.</span>
+                </a>
+                <a class="system-card" href="sync.html">
+                    <span class="system-card-title">위치 동기화</span>
+                    <span class="system-card-desc">TransformSender 가 0.1 초마다 위치를 보내고, 원격 차는 받은 위치로 보간. 멈춰 있으면 보내지 않음.</span>
+                </a>
+                <a class="system-card" href="car.html">
+                    <span class="system-card-title">자동차 움직임과 드리프트</span>
+                    <span class="system-card-desc">Rigidbody2D 에 엔진 힘을 주고, 옆 방향 속도를 줄여 드리프트를 만들고, 속도에 비례해 조향.</span>
+                </a>
+                <a class="system-card" href="lobby.html">
+                    <span class="system-card-title">Unity Lobby Service 로비</span>
+                    <span class="system-card-desc">로비 생성, 코드 입장, 플레이어 색과 준비 상태 공유, Heartbeat. 모든 호출을 try-catch 와 결과 토큰으로 감쌈.</span>
+                </a>
+            </div>
+        </div>
         <div class="modal-section">
             <h3 class="modal-section-title">
                 게임 플레이 영상
