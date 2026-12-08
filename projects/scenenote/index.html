@@ -58,6 +58,9 @@
                 <div class="media-item">
                     <iframe width="100%" height="500" src="https://www.youtube.com/embed/91g_tZHtUWI?si=wuUS1Rzfr8nMfYrY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display: block;"></iframe>
                 </div>
+                <div class="media-item">
+                    <a href="https://assetstore.unity.com/packages/tools/level-design/scenenote-378298" target="_blank" rel="noopener"><img src="../../scenenote_assetstore.png" alt="Scene Note Unity Asset Store 이미지" style="width:100%;height:auto;display:block;"></a>
+                </div>
             </div>
         </div>
 
@@ -73,6 +76,9 @@
                 <p style="line-height: 1.8; color: var(--text-secondary); margin-bottom: 1rem;">
                     이를 해결하기 위해 <strong>ScriptableObject</strong> 기반의 데이터와 <strong>Editor Rendering</strong>을 분리하여 씬의 무게와 충돌 문제를 근본적으로 해결한 협업용 에디터 툴을 개발했습니다.
                 </p>
+                <p style="line-height: 1.8; color: var(--text-secondary); margin-bottom: 1rem;">
+                    Unity Asset Store 에 출시했습니다.
+                </p>
             </div>
         </div>
 
@@ -84,7 +90,7 @@
                 <div class="responsibility-item">
                     <div class="responsibility-title">1. 데이터 및 렌더링 분리 (SO 기반)</div>
                     <div class="responsibility-description">
-                        GameObject에 컴포넌트를 붙이는 방식 대신, 데이터를 담은 ScriptableObject와 현재 활성화된 씬의 노트를 그려주는 중앙 Renderer 클래스(MVP 패턴 구조)로 로직을 완전히 분리했습니다.
+                        GameObject에 컴포넌트를 붙이는 방식 대신, 노트 데이터는 ScriptableObject에 두고 그리기는 현재 활성화된 씬의 노트를 그려주는 에디터의 중앙 Renderer 클래스가 맡도록 나눠, 씬을 바꾸지 않게 했습니다.
                     </div>
                 </div>
                 <div class="responsibility-item">
@@ -159,8 +165,10 @@
                 링크
             </h3>
             <div class="modal-links">
-                <!-- 이미지/영상이 있는 경우 여기에 추가해주세요 -->
-                <a href="https://spiny-curve-75f.notion.site/3-Tool-Scene-Note-33b135ce59d3808f8417e349c55aa872" class="modal-btn modal-btn-primary" target="_blank" onclick="event.stopPropagation();">
+                <a href="https://assetstore.unity.com/packages/tools/level-design/scenenote-378298" class="modal-btn modal-btn-primary" target="_blank" rel="noopener">
+                    Unity Asset Store
+                </a>
+                <a href="https://spiny-curve-75f.notion.site/3-Tool-Scene-Note-33b135ce59d3808f8417e349c55aa872" class="modal-btn modal-btn-secondary" target="_blank" onclick="event.stopPropagation();">
                     Notion 상세 페이지
                 </a>
             </div>
