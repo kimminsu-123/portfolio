@@ -1280,18 +1280,24 @@ footer {
     border-radius: 0 !important;
 }
 
+/* 2026-12-08 상자, 왼쪽 막대, 칩 대신 글과 얇은 선 (PPT v31 과 같은 규칙) */
 .responsibility-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
 }
 
 .responsibility-item {
-    background: var(--bg-primary);
-    padding: 18px 20px;
-    border-radius: 8px;
-    border-left: 3px solid var(--accent-primary);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
 }
+
+    .responsibility-item:first-child {
+        padding-top: 0;
+    }
+
+    .responsibility-item:last-child {
+        border-bottom: none;
+    }
 
 .responsibility-title {
     font-weight: 700;
@@ -1306,14 +1312,7 @@ footer {
 .features-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 12px;
-}
-
-.feature-item {
-    background: var(--bg-primary);
-    padding: 18px 20px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
+    gap: 16px 40px;
 }
 
 .feature-title {
@@ -1330,17 +1329,18 @@ footer {
 .tech-stack-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    line-height: 1.8;
 }
 
 .tech-item {
-    font-size: 0.875rem;
-    padding: 4px 12px;
-    background: var(--bg-primary);
+    font-size: 0.9688rem;
     color: var(--text-secondary);
-    border-radius: 999px;
-    border: 1px solid var(--border);
 }
+
+    .tech-item:not(:last-child)::after {
+        content: ',';
+        margin-right: 0.45em;
+    }
 
 .challenge-item {
     padding: 20px 0;
