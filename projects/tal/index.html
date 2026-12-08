@@ -50,6 +50,24 @@
                 </div>
             </header>
             <div class="modal-body">
+        <div class="modal-section" id="systems">
+            <h3 class="modal-section-title">시스템 상세</h3>
+            <p class="system-intro">시스템마다 개요, 구조와 흐름, 설계 포인트, 핵심 코드 순서로 정리했습니다. 코드는 공개 저장소의 실제 줄로 연결됩니다.</p>
+            <div class="system-grid">
+                <a class="system-card" href="monster.html">
+                    <span class="system-card-title">몬스터 AI (두억시니, 자운지네)</span>
+                    <span class="system-card-desc">SAP2D 길찾기 위에 순찰과 추격을 얹은 ChaseAgent. 영역 컴포넌트로 추격 범위를 정하고, 보스 지네는 머리가 간 길을 마디가 따라감.</span>
+                </a>
+                <a class="system-card" href="interaction.html">
+                    <span class="system-card-title">조합형 상호작용 시스템</span>
+                    <span class="system-card-desc">대화, 아이템 생성, 필수 아이템, 선택지 상호작용을 다음 상호작용으로 이어 붙여 퍼즐을 만듦. 결과가 실패면 거기서 멈춤.</span>
+                </a>
+                <a class="system-card" href="item-inventory.html">
+                    <span class="system-card-title">아이템과 인벤토리</span>
+                    <span class="system-card-desc">데이터만 가진 ItemDataSO 와 ID 로 찾는 Dictionary 기반 InventorySO. UI 는 변경 이벤트로만 갱신.</span>
+                </a>
+            </div>
+        </div>
         <div class="modal-section">
             <h3 class="modal-section-title">
                 게임 플레이 영상
@@ -235,8 +253,8 @@
                 <a href="https://youtu.be/RI5yqaG5vKE" class="modal-btn modal-btn-secondary" target="_blank" onclick="event.stopPropagation();">
                     YouTube 플레이 영상
                 </a>
-                <a href="../../Tal Source Codes.zip" class="modal-btn modal-btn-code" download onclick="event.stopPropagation();">
-                    소스 코드 다운로드
+                <a href="https://github.com/kimminsu-123/portfolio_sourcecode_tal" class="modal-btn modal-btn-code" target="_blank" rel="noopener" onclick="event.stopPropagation();">
+                    소스 코드 (GitHub)
                 </a>
             </div>
         </div>
