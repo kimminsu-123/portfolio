@@ -62,10 +62,6 @@
                     <span class="system-card-title">FSM 을 활용한 Entity</span>
                     <span class="system-card-desc">상태와 전이 조건을 등록하면 StateMachine 이 조건을 검사해 상태를 바꿈. 플레이어, 몬스터, 보스가 같은 FSM 사용.</span>
                 </a>
-                <a class="system-card" href="object-pool.html">
-                    <span class="system-card-title">ScriptableObject 오브젝트 풀</span>
-                    <span class="system-card-desc">프리팹과 개수를 SO 에 두고 Queue 로 꺼내고 돌려받음. 비면 정해진 만큼 늘리고, 씬을 바꿀 때 스스로 반환.</span>
-                </a>
                 <a class="system-card" href="parry.html">
                     <span class="system-card-title">패링 시스템</span>
                     <span class="system-card-desc">방어 키를 누른 뒤 프레임 수로 지연, 패링, 방어 구간을 나누고, 그 프레임의 공격 판정을 Physics2D 로 확인.</span>
@@ -77,6 +73,32 @@
                 <a class="system-card" href="multi-scene.html">
                     <span class="system-card-title">다중 씬 관리</span>
                     <span class="system-card-desc">처음 씬은 남겨 두고 스테이지 씬만 Additive 로 비동기 교체. 로딩 전후로 플레이어 위치, 입력, 저장, 이벤트 처리.</span>
+                </a>
+            </div>
+        </div>
+        <div class="modal-section" id="other-systems">
+            <h3 class="modal-section-title">기타 시스템</h3>
+            <p class="system-intro">주요 시스템 외에 직접 만든 기능입니다. 공개 저장소 코드를 기준으로 구조와 핵심 코드를 정리했습니다.</p>
+            <div class="system-grid">
+                <a class="system-card" href="object-pool.html">
+                    <span class="system-card-title">ScriptableObject 오브젝트 풀</span>
+                    <span class="system-card-desc">프리팹과 개수를 SO 에 두고 Queue 로 꺼내고 돌려받음. 비면 정해진 만큼 늘리고, 씬을 바꿀 때 스스로 반환.</span>
+                </a>
+                <a class="system-card" href="detector.html">
+                    <span class="system-card-title">Detector 감지 전략</span>
+                    <span class="system-card-desc">감지 방식을 IDetectStrategy 전략으로 나누고, Detector 가 Update 나 FixedUpdate 마다 실행해 결과를 콜백으로 넘김. 사각, 원, BoxCollider 세 가지.</span>
+                </a>
+                <a class="system-card" href="magnet.html">
+                    <span class="system-card-title">자석 아이템</span>
+                    <span class="system-card-desc">원 범위에 대상이 들어오면 감지를 끄고 그 대상을 따라감. Detector 의 원 감지 전략과 아바타의 따라가기 이동을 재사용.</span>
+                </a>
+                <a class="system-card" href="line-trigger.html">
+                    <span class="system-card-title">대사 트리거</span>
+                    <span class="system-card-desc">영역에 들어오면 LineDataSO 의 아이콘과 대사를 차례대로 또는 무작위로 띄움. 패링 성공 대사도 같은 데이터를 씀.</span>
+                </a>
+                <a class="system-card" href="avatar.html">
+                    <span class="system-card-title">아바타</span>
+                    <span class="system-card-desc">플레이어를 따라다니는 동료. 제자리에서 위아래로 떠 있다가, 정해진 자리에서 멀어지면 FSM 으로 추격 상태로 바꿔 따라감.</span>
                 </a>
                 <a class="system-card" href="utils.html">
                     <span class="system-card-title">그 외 유틸리티</span>
