@@ -56,7 +56,7 @@
             <div class="system-grid">
                 <a class="system-card" href="physics-optimization.html">
                     <span class="system-card-title">Raycast No! JobSystem Command Yes! 물리 최적화</span>
-                    <span class="system-card-desc">Job System Physics Command 일괄 처리로 총알 1,000발 처리 시간 324ms에서 4.3ms로</span>
+                    <span class="system-card-desc">Job System Physics Command 일괄 처리로 총알 2,000발 프레임 시간 563ms에서 17ms로</span>
                 </a>
                 <a class="system-card" href="weapon.html">
                     <span class="system-card-title">무기 시스템 개발</span>
@@ -255,28 +255,28 @@
                     처음에는 Physics.Raycast 동기 호출을 썼고, 이를 총알마다 JobSystem Physics Command를 예약하는 방식으로 바꿨지만 
                     총알이 많아지자 총알별 예약과 대기 비용이 다시 병목이 되었습니다. 
                     그래서 PhysicsManager가 모든 총알의 요청을 모아 FixedUpdate마다 한 번에 처리하고 UniTask로 결과를 기다리도록 바꿔 
-                    메인 스레드 부하를 줄였고, 결과적으로 안정적인 60FPS를 달성했습니다.
+                    메인 스레드 부하를 줄였습니다. 총알 2,000발의 프레임 시간은 563ms에서 17ms로 줄었고, 1,000발에서는 11.8ms로 60FPS를 유지합니다.
                 </div>
                 <div class="metric-charts">
                     <figure class="chart-card">
                         <figcaption>
-                            <span class="chart-title">물리 처리 시간</span>
+                            <span class="chart-title">프레임 시간, 총알 2,000발</span>
                             <span class="chart-sub">낮을수록 좋음</span>
                         </figcaption>
                         <div class="chart-canvas sm">
-                            <canvas data-chart="distoriaTime" role="img" aria-label="프레임당 물리 처리 시간: 이전 324ms, 이후 4.3ms"></canvas>
+                            <canvas data-chart="distoriaTime" role="img" aria-label="총알 2,000발 프레임 시간: 1단계 17.5ms, 2단계 563ms, 3단계 17ms"></canvas>
                         </div>
                     </figure>
                     <figure class="chart-card">
                         <figcaption>
-                            <span class="chart-title">GC Allocation</span>
+                            <span class="chart-title">프레임 시간, 총알 5,000발</span>
                             <span class="chart-sub">낮을수록 좋음</span>
                         </figcaption>
                         <div class="chart-canvas sm">
-                            <canvas data-chart="distoriaGc" role="img" aria-label="프레임당 GC Allocation: 이전 14.2MB, 이후 420KB"></canvas>
+                            <canvas data-chart="distoriaTime5000" role="img" aria-label="총알 5,000발 프레임 시간: 1단계 410ms, 2단계 1,398ms, 3단계 40.5ms"></canvas>
                         </div>
                     </figure>
-                    <p class="chart-source">Unity Profiler 측정: 총알마다 Physics Command를 예약하던 방식에서 PhysicsManager 일괄 처리로 바꾼 전후 (이전 324ms, 14.2MB / 이후 4.3ms, 420KB). 남은 420KB 는 물리가 아닌 다른 클래스의 생성, 소멸 비용. 총알 1,000발, FixedUpdate.ScriptRunBehaviourFixedUpdate 프레임당 값(300프레임 중앙값), Unity 6000.0.32f1 Editor, i3-12100F / RTX 2060</p>
+                    <p class="chart-source">총알마다 Physics Command를 예약하던 방식(2단계)을 PhysicsManager 일괄 처리(3단계)로 바꾼 전후. 1단계는 Physics.SphereCast로 재현한 비교용 측정. 2,000발 기준 GC 할당은 프레임당 9.7MB에서 724KB로 감소. Profiler를 끄고 잰 프레임 시간(3회 중앙값, GC는 Profiler 값), Fixed Timestep 5ms, 이펙트 끔, 3단계는 총알마다 프레임당 한 번 검사, Unity 6000.2.9f1 Editor(Release), i3-12100F / RTX 2060</p>
                 </div>
             </div>
             <div class="challenge-item">

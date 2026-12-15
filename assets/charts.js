@@ -17,7 +17,7 @@ const chartColors = {
 const ARCH_LABELS = ['MonoBehaviour', 'ECS + Job', 'ECS + Job + Burst'];
 const ARCH_LABELS_TC2 = [['MonoBehaviour', '250개'], ['ECS + Job', '1,000개'], ['ECS + Job + Burst', '4,000개']];
 const EMPHASIS_LAST = [chartColors.muted, chartColors.muted, chartColors.accent];
-const BEFORE_AFTER = [chartColors.muted, chartColors.accent];
+const PHYSICS_LABELS = ['1단계 SphereCast', '2단계 총알별 Job', '3단계 일괄 처리'];
 const formatNumber = (v, digits = 1) => v.toLocaleString('ko-KR', { maximumFractionDigits: digits });
 
 const CHART_DEFS = {
@@ -43,12 +43,12 @@ const CHART_DEFS = {
         format: v => formatNumber(v, 0), tick: v => (v >= 1000 ? v / 1000 + 'K' : v)
     },
     distoriaTime: {
-        labels: ['이전 (총알별 Job)', '이후 (일괄 처리)'], data: [324, 4.3], colors: BEFORE_AFTER,
-        format: v => v + ' ms', tick: v => v, compact: true
+        labels: PHYSICS_LABELS, data: [17.5, 563, 17], colors: EMPHASIS_LAST, max: 1500,
+        format: v => formatNumber(v) + ' ms', tick: v => formatNumber(v, 0), compact: true
     },
-    distoriaGc: {
-        labels: ['이전 (총알별 Job)', '이후 (일괄 처리)'], data: [14540, 420], colors: BEFORE_AFTER,
-        format: v => formatNumber(v, 0) + ' KB', tick: v => (v >= 1000 ? v / 1000 + 'K' : v), compact: true
+    distoriaTime5000: {
+        labels: PHYSICS_LABELS, data: [410, 1398, 40.5], colors: EMPHASIS_LAST, max: 1500,
+        format: v => formatNumber(v) + ' ms', tick: v => formatNumber(v, 0), compact: true
     }
 };
 
