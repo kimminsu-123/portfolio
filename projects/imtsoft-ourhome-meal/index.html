@@ -85,7 +85,7 @@
                 <div class="responsibility-item">
                     <div class="responsibility-title">데이터베이스 최적화</div>
                     <div class="responsibility-description">
-                        DB 접근, 사용 관련 오류 해결 (Object Pool 기법 개발 및 사용)
+                        DB 접근, 사용 관련 오류 해결 (Connection Pool 개발 및 사용)
                     </div>
                 </div>
                 <div class="responsibility-item">
@@ -121,7 +121,7 @@
             <div class="challenge-item">
                 <div class="challenge-question">
                     <span>Q.</span>
-                    <span>DB 접근 오류를 Object Pool로 어떻게 해결했나요?</span>
+                    <span>DB 접근 오류를 Connection Pool로 어떻게 해결했나요?</span>
                 </div>
                 <div class="challenge-answer">
                     기존에 로직은 Connection 을 사용할때마다 연결해서 사용하는 방식이었으며 이에 따른 최대 연결 개수를 넘을 경우 연결이 안되는 이슈가 발생하였습니다. 따라서 기존 Connection 을 몇개 연결하여 Pooling 하는 방식으로 사용하여 해결했습니다.

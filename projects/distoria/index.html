@@ -56,7 +56,7 @@
             <div class="system-grid">
                 <a class="system-card" href="physics-optimization.html">
                     <span class="system-card-title">Raycast No! JobSystem Command Yes! 물리 최적화</span>
-                    <span class="system-card-desc">Job System Physics Command 일괄 처리로 총알 2,000발 프레임 시간 563ms에서 17ms로</span>
+                    <span class="system-card-desc">Job System Physics Command 일괄 처리로 총알 5,000발 프레임 시간 410ms에서 40.5ms로</span>
                 </a>
                 <a class="system-card" href="weapon.html">
                     <span class="system-card-title">무기 시스템 개발</span>
@@ -72,7 +72,7 @@
                 </a>
                 <a class="system-card" href="monster-spawner.html">
                     <span class="system-card-title">몬스터 스포너 및 Custom Inspector</span>
-                    <span class="system-card-desc">클릭으로 몬스터 배치, 웨이브와 시작 조건을 에디터에서 설정</span>
+                    <span class="system-card-desc">몬스터 배치 시간을 1~2시간에서 20~30분으로. 웨이브와 시작 조건도 에디터에서 설정</span>
                 </a>
                 <a class="system-card" href="statue.html">
                     <span class="system-card-title">석상 시스템</span>
@@ -229,9 +229,9 @@
                     <span>FPS에서 총기가 배경에 가려지는 문제를 어떻게 해결했나요?</span>
                 </div>
                 <div class="challenge-answer">
-                    초기에는 Camera Stacking으로 해결했지만 Draw Call이 2배가 되는 문제가 발생했습니다. 
-                    이후 URP의 Render Feature를 활용하여 무기와 플레이어를 항상 가장 나중에 렌더링하도록 변경, 
-                    성능 저하 없이 가려짐 문제를 해결했습니다.
+                    초기에는 Camera Stacking으로 해결했지만 카메라마다 렌더링 전체가 한 번씩, 두 번 도는 문제가 있었습니다. 
+                    이후 TA와 협력해 URP의 Render Feature로 무기와 플레이어를 항상 가장 나중에 렌더링하도록 바꿔 카메라를 하나로 줄였고, 
+                    카메라 렌더링에 쓰는 CPU 시간은 4.6ms에서 3.4ms로 줄었습니다.
                 </div>
             </div>
             <div class="challenge-item">
@@ -255,18 +255,9 @@
                     처음에는 Physics.Raycast 동기 호출을 썼고, 이를 총알마다 JobSystem Physics Command를 예약하는 방식으로 바꿨지만 
                     총알이 많아지자 총알별 예약과 대기 비용이 다시 병목이 되었습니다. 
                     그래서 PhysicsManager가 모든 총알의 요청을 모아 FixedUpdate마다 한 번에 처리하고 UniTask로 결과를 기다리도록 바꿔 
-                    메인 스레드 부하를 줄였습니다. 총알 2,000발의 프레임 시간은 563ms에서 17ms로 줄었고, 1,000발에서는 11.8ms로 60FPS를 유지합니다.
+                    메인 스레드 부하를 줄였습니다. 총알 5,000발의 프레임 시간은 동기 호출의 410ms에서 40.5ms로 약 10배 줄었고, 1,000발에서는 11.8ms로 60FPS를 유지합니다.
                 </div>
                 <div class="metric-charts">
-                    <figure class="chart-card">
-                        <figcaption>
-                            <span class="chart-title">프레임 시간, 총알 2,000발</span>
-                            <span class="chart-sub">낮을수록 좋음</span>
-                        </figcaption>
-                        <div class="chart-canvas sm">
-                            <canvas data-chart="distoriaTime" role="img" aria-label="총알 2,000발 프레임 시간: 1단계 17.5ms, 2단계 563ms, 3단계 17ms"></canvas>
-                        </div>
-                    </figure>
                     <figure class="chart-card">
                         <figcaption>
                             <span class="chart-title">프레임 시간, 총알 5,000발</span>
@@ -276,7 +267,16 @@
                             <canvas data-chart="distoriaTime5000" role="img" aria-label="총알 5,000발 프레임 시간: 1단계 410ms, 2단계 1,398ms, 3단계 40.5ms"></canvas>
                         </div>
                     </figure>
-                    <p class="chart-source">총알마다 Physics Command를 예약하던 방식(2단계)을 PhysicsManager 일괄 처리(3단계)로 바꾼 전후. 1단계는 Physics.SphereCast로 재현한 비교용 측정. 2,000발 기준 GC 할당은 프레임당 9.7MB에서 724KB로 감소. Profiler를 끄고 잰 프레임 시간(3회 중앙값, GC는 Profiler 값), Fixed Timestep 5ms, 이펙트 끔, 3단계는 총알마다 프레임당 한 번 검사, Unity 6000.2.9f1 Editor(Release), i3-12100F / RTX 2060</p>
+                    <figure class="chart-card">
+                        <figcaption>
+                            <span class="chart-title">프레임 시간, 총알 2,000발</span>
+                            <span class="chart-sub">낮을수록 좋음</span>
+                        </figcaption>
+                        <div class="chart-canvas sm">
+                            <canvas data-chart="distoriaTime" role="img" aria-label="총알 2,000발 프레임 시간: 1단계 17.5ms, 2단계 563ms, 3단계 17ms"></canvas>
+                        </div>
+                    </figure>
+                    <p class="chart-source">1단계는 총알마다 Physics.SphereCast, 2단계는 총알마다 Physics Command 예약, 3단계는 PhysicsManager 일괄 처리. 5,000발 기준 GC 할당은 프레임당 1단계 18KB, 2단계 24.3MB, 3단계 1.8MB. Profiler를 끄고 잰 프레임 시간(3회 중앙값, GC는 Profiler 값), Fixed Timestep 5ms, 이펙트 끔, Unity 6000.2.9f1 Editor(Release), i3-12100F / RTX 2060</p>
                 </div>
             </div>
             <div class="challenge-item">

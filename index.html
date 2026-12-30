@@ -92,11 +92,11 @@
                             <p class="meta-line num">2025.03 - 2025.11, PC, 16명, 리드 프로그래머<br><span class="release-text">PlayX4 전시, Stove 출시</span></p>
                         </div>
                         <p class="featured-desc">차원을 넘나드는 3D FPS 로그라이크. 중세시대를 장악한 피안화 세력과의 전투</p>
-                        <p class="q">Camera Stacking으로 총기 가려짐은 해결했지만 드로우콜이 2배가 됐습니다. 비용 없이 해결한 방법은?</p>
+                        <p class="q">Camera Stacking으로 총기 가려짐은 해결했지만 렌더링이 카메라마다 한 번씩, 두 번 돌았습니다. 어떻게 한 번으로 줄였을까요?</p>
                         <ul class="featured-points">
-                            <li><strong>URP Render Feature</strong>로 무기와 플레이어를 마지막에 렌더링해 추가 드로우콜 없이 가려짐 해결</li>
-                            <li>총알마다 예약하던 <strong>Job System Physics Command</strong>를 <strong>PhysicsManager 일괄 처리</strong>로 바꿔 총알 2,000발 기준 프레임 시간을 <span class="num">563ms에서 17ms</span>로 줄임</li>
-                            <li><strong>Custom Inspector Spawner 툴</strong>로 몬스터는 클릭 한 번에 배치, 웨이브와 시작 조건은 Inspector 에서 설정</li>
+                            <li><strong>URP Render Feature</strong>로 무기와 플레이어를 마지막에 렌더링해 카메라를 하나로 줄이고, 카메라 렌더링 CPU 시간을 <span class="num">4.6ms에서 3.4ms</span>로 줄임</li>
+                            <li>총알마다 하던 충돌 검사를 <strong>PhysicsManager</strong>가 모아 <strong>Job System</strong>으로 한 번에 처리해, 총알 5,000발의 프레임 시간을 <span class="num">410ms에서 40.5ms</span>로 줄임</li>
+                            <li><strong>Custom Inspector Spawner 툴</strong>로 몬스터 배치를 <span class="num">1~2시간에서 20~30분</span>으로 줄임. 웨이브와 시작 조건은 Inspector 에서 설정</li>
                         </ul>
                         <span class="more">상세 보기</span>
                     </div>
