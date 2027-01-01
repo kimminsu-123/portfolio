@@ -85,7 +85,7 @@
                 <div class="responsibility-item">
                     <div class="responsibility-title">데이터베이스 최적화</div>
                     <div class="responsibility-description">
-                        DB 접근, 사용 관련 오류 해결 (Connection Pool 개발 및 사용)
+                        Connection Pool 을 만들어 DB 접속 오류 해결, 전 매장에서 매일 오던 접속 오류 문의를 없앰
                     </div>
                 </div>
                 <div class="responsibility-item">
@@ -124,7 +124,7 @@
                     <span>DB 접근 오류를 Connection Pool로 어떻게 해결했나요?</span>
                 </div>
                 <div class="challenge-answer">
-                    기존에 로직은 Connection 을 사용할때마다 연결해서 사용하는 방식이었으며 이에 따른 최대 연결 개수를 넘을 경우 연결이 안되는 이슈가 발생하였습니다. 따라서 기존 Connection 을 몇개 연결하여 Pooling 하는 방식으로 사용하여 해결했습니다.
+                    기존 로직은 Connection 을 쓸 때마다 새로 여는 방식이라, 최대 연결 수를 넘으면 접속이 실패했습니다. 그래서 Connection 을 몇 개 열어 두고 돌려 쓰는 Connection Pool 로 바꿔 해결했습니다. 그 뒤로 전 매장에서 매일 오던 접속 오류 문의 (POS 를 껐다 켜야 했던 문제) 가 없어졌습니다.
                 </div>
             </div>
             <div class="challenge-item">
@@ -133,7 +133,7 @@
                     <span>메모리 최적화를 위해 Dispose 패턴을 어떻게 적용했나요?</span>
                 </div>
                 <div class="challenge-answer">
-			객체에 대해 계속 new 를 하고 기존 객체는 GC 에게 전담하는 로직을 발견했으며 해당 로직에서 일정 부분 랙이 발생하는 증상이 발견되었습니다. 따라서 다 쓴 DB Connection 과 객체에 Dispose 를 명시적으로 호출해 바로 정리하도록 바꿔, 간헐적인 랙을 줄였습니다.
+                    객체를 계속 new 로 만들고 정리는 GC 에만 맡기는 로직이 있었고, 여기서 간헐적으로 랙이 생겼습니다. 다 쓴 DB Connection 과 객체에 Dispose 를 명시적으로 호출해 바로 정리하도록 바꿔 랙을 줄였습니다.
                 </div>
             </div>
             <div class="challenge-item">
@@ -142,7 +142,7 @@
                     <span>안면인식기 연동은 어떻게 구현했나요?</span>
                 </div>
                 <div class="challenge-answer">
-			안면인식기를 통해서 데이터를 읽으면 Pos 기에 특정 암호화 문자열이 넘어옵니다. 해당 문자열과 DB의 암호화된 문자열을 비교하는 방식으로 구현했습니다.
+                    안면인식기가 데이터를 읽으면 POS 로 암호화된 문자열이 넘어옵니다. 이 문자열을 DB 의 암호화된 문자열과 비교하는 방식으로 구현했습니다.
                 </div>
             </div>
         </div>
