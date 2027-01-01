@@ -56,7 +56,7 @@
             <div class="system-grid">
                 <a class="system-card" href="physics-optimization.html">
                     <span class="system-card-title">Raycast No! JobSystem Command Yes! 물리 최적화</span>
-                    <span class="system-card-desc">Job System Physics Command 일괄 처리로 총알 5,000발 프레임 시간 410ms에서 40.5ms로</span>
+                    <span class="system-card-desc">Job System Physics Command 일괄 처리로 총알 5,000개의 충돌 검사 비용 5.2ms에서 1.2ms로</span>
                 </a>
                 <a class="system-card" href="weapon.html">
                     <span class="system-card-title">무기 시스템 개발</span>
@@ -165,7 +165,7 @@
                 <div class="responsibility-item">
                     <div class="responsibility-title">그래픽스 및 물리 최적화</div>
                     <div class="responsibility-description">
-                        Render Feature를 활용한 무기 렌더링 최적화, JobSystem과 UniTask로 물리 연산 비동기 처리하여 60FPS 안정화 달성
+                        Render Feature를 활용한 무기 렌더링 최적화, JobSystem과 UniTask로 총알의 충돌 검사를 모아 비동기로 처리
                     </div>
                 </div>
                 <div class="responsibility-item">
@@ -248,35 +248,35 @@
             <div class="challenge-item">
                 <div class="challenge-question">
                     <span>Q.</span>
-                    <span>60FPS 유지를 위해 어떤 최적화를 진행했나요?</span>
+                    <span>총알이 늘어날수록 커지는 충돌 검사 비용은 어떻게 줄였나요?</span>
                 </div>
                 <div class="challenge-answer">
                     많은 물리 연산으로 인한 프레임 드랍이 심각했습니다. 
                     처음에는 Physics.Raycast 동기 호출을 썼고, 이를 총알마다 JobSystem Physics Command를 예약하는 방식으로 바꿨지만 
                     총알이 많아지자 총알별 예약과 대기 비용이 다시 병목이 되었습니다. 
                     그래서 PhysicsManager가 모든 총알의 요청을 모아 FixedUpdate마다 한 번에 처리하고 UniTask로 결과를 기다리도록 바꿔 
-                    메인 스레드 부하를 줄였습니다. 총알 5,000발의 프레임 시간은 동기 호출의 410ms에서 40.5ms로 약 10배 줄었고, 1,000발에서는 11.8ms로 60FPS를 유지합니다.
+                    메인 스레드 부하를 줄였습니다. 총알 5,000개의 충돌 검사 비용은 동기 호출의 5.2ms에서 1.2ms로 약 4.5배 줄었습니다.
                 </div>
                 <div class="metric-charts">
                     <figure class="chart-card">
                         <figcaption>
-                            <span class="chart-title">프레임 시간, 총알 5,000발</span>
+                            <span class="chart-title">충돌 검사 비용, 총알 5,000개</span>
                             <span class="chart-sub">낮을수록 좋음</span>
                         </figcaption>
                         <div class="chart-canvas sm">
-                            <canvas data-chart="distoriaTime5000" role="img" aria-label="총알 5,000발 프레임 시간: 1단계 410ms, 2단계 1,398ms, 3단계 40.5ms"></canvas>
+                            <canvas data-chart="distoriaQuery5000" role="img" aria-label="총알 5,000개의 충돌 검사 비용: 1단계 5.2ms, 2단계 8.1ms, 3단계 1.2ms"></canvas>
                         </div>
                     </figure>
                     <figure class="chart-card">
                         <figcaption>
-                            <span class="chart-title">프레임 시간, 총알 2,000발</span>
+                            <span class="chart-title">충돌 검사 비용, 총알 2,000개</span>
                             <span class="chart-sub">낮을수록 좋음</span>
                         </figcaption>
                         <div class="chart-canvas sm">
-                            <canvas data-chart="distoriaTime" role="img" aria-label="총알 2,000발 프레임 시간: 1단계 17.5ms, 2단계 563ms, 3단계 17ms"></canvas>
+                            <canvas data-chart="distoriaQuery2000" role="img" aria-label="총알 2,000개의 충돌 검사 비용: 1단계 1.8ms, 2단계 3.7ms, 3단계 0.6ms"></canvas>
                         </div>
                     </figure>
-                    <p class="chart-source">1단계는 총알마다 Physics.SphereCast, 2단계는 총알마다 Physics Command 예약, 3단계는 PhysicsManager 일괄 처리. 5,000발 기준 GC 할당은 프레임당 1단계 18KB, 2단계 24.3MB, 3단계 1.8MB. Profiler를 끄고 잰 프레임 시간(3회 중앙값, GC는 Profiler 값), Fixed Timestep 5ms, 이펙트 끔, Unity 6000.2.9f1 Editor(Release), i3-12100F / RTX 2060</p>
+                    <p class="chart-source">1단계는 총알마다 Physics.SphereCast, 2단계는 총알마다 Physics Command 예약, 3단계는 PhysicsManager 일괄 처리. 요청 작성부터 결과 수신까지 충돌 검사만 잰 값(15회 중앙값). 검사 거리 1.5m(300m/s로 5ms 이동), 테스트 씬에 콜라이더 2,000개 추가, Unity 6000.2.9f1 Editor(Release), i3-12100F / RTX 2060. 총알 처리 전체의 이득은 이보다 작고, 비동기 대기와 GC 할당(프레임당 1.8MB)이 남은 과제</p>
                 </div>
             </div>
             <div class="challenge-item">

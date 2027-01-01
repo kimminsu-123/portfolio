@@ -42,12 +42,12 @@ const CHART_DEFS = {
         labels: ARCH_LABELS_TC2, data: [14416, 14999, 19474], colors: EMPHASIS_LAST,
         format: v => formatNumber(v, 0), tick: v => (v >= 1000 ? v / 1000 + 'K' : v)
     },
-    distoriaTime: {
-        labels: PHYSICS_LABELS, data: [17.5, 563, 17], colors: EMPHASIS_LAST, max: 1500,
+    distoriaQuery2000: {
+        labels: PHYSICS_LABELS, data: [1.8, 3.7, 0.6], colors: EMPHASIS_LAST, max: 10,
         format: v => formatNumber(v) + ' ms', tick: v => formatNumber(v, 0), compact: true
     },
-    distoriaTime5000: {
-        labels: PHYSICS_LABELS, data: [410, 1398, 40.5], colors: EMPHASIS_LAST, max: 1500,
+    distoriaQuery5000: {
+        labels: PHYSICS_LABELS, data: [5.2, 8.1, 1.2], colors: EMPHASIS_LAST, max: 10,
         format: v => formatNumber(v) + ' ms', tick: v => formatNumber(v, 0), compact: true
     }
 };
