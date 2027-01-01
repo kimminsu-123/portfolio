@@ -155,6 +155,12 @@ nav {
     margin-bottom: 24px;
 }
 
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.5rem;
+    }
+}
+
 .hero-description {
     font-size: 1.0625rem;
     color: var(--text-secondary);
