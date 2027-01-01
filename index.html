@@ -92,10 +92,10 @@
                             <p class="meta-line num">2025.03 - 2025.11, PC, 16명, 리드 프로그래머<br><span class="release-text">PlayX4 전시, Stove 출시</span></p>
                         </div>
                         <p class="featured-desc">차원을 넘나드는 3D FPS 로그라이크. 중세시대를 장악한 피안화 세력과의 전투</p>
-                        <p class="q">Camera Stacking으로 총기 가려짐은 해결했지만 렌더링이 카메라마다 한 번씩, 두 번 돌았습니다. 어떻게 한 번으로 줄였을까요?</p>
+                        <p class="q">총알 5,000개의 충돌 검사를 총알마다 Job으로 넘겼더니 5.2ms에서 8.1ms로 오히려 느려졌습니다. 어떻게 1.2ms까지 줄였을까요?</p>
                         <ul class="featured-points">
-                            <li><strong>URP Render Feature</strong>로 무기와 플레이어를 마지막에 렌더링해 카메라를 하나로 줄이고, 카메라 렌더링 CPU 시간을 <span class="num">4.6ms에서 3.4ms</span>로 줄임</li>
                             <li>총알마다 하던 충돌 검사를 <strong>PhysicsManager</strong>가 모아 <strong>Job System</strong>으로 한 번에 처리해, 총알 5,000개의 검사 비용을 <span class="num">5.2ms에서 1.2ms</span>로 줄임</li>
+                            <li>벽에 붙으면 가려지던 총기를 <strong>URP Render Feature</strong>로 마지막에 그려 카메라를 2대에서 1대로 줄이고, 카메라 렌더링 CPU 시간을 <span class="num">4.6ms에서 3.4ms</span>로 줄임</li>
                             <li><strong>Custom Inspector Spawner 툴</strong>로 몬스터 배치를 <span class="num">1~2시간에서 20~30분</span>으로 줄임. 웨이브와 시작 조건은 Inspector 에서 설정</li>
                         </ul>
                         <span class="more">상세 보기</span>

@@ -163,9 +163,9 @@
                     </div>
                 </div>
                 <div class="responsibility-item">
-                    <div class="responsibility-title">그래픽스 및 물리 최적화</div>
+                    <div class="responsibility-title">물리 및 그래픽스 최적화</div>
                     <div class="responsibility-description">
-                        Render Feature를 활용한 무기 렌더링 최적화, JobSystem과 UniTask로 총알의 충돌 검사를 모아 비동기로 처리
+                        JobSystem과 UniTask로 총알의 충돌 검사를 모아 비동기로 처리, Render Feature를 활용한 무기 렌더링 최적화
                     </div>
                 </div>
                 <div class="responsibility-item">
@@ -226,28 +226,6 @@
             <div class="challenge-item">
                 <div class="challenge-question">
                     <span>Q.</span>
-                    <span>FPS에서 총기가 배경에 가려지는 문제를 어떻게 해결했나요?</span>
-                </div>
-                <div class="challenge-answer">
-                    초기에는 Camera Stacking으로 해결했지만 카메라마다 렌더링 전체가 한 번씩, 두 번 도는 문제가 있었습니다. 
-                    이후 TA와 협력해 URP의 Render Feature로 무기와 플레이어를 항상 가장 나중에 렌더링하도록 바꿔 카메라를 하나로 줄였고, 
-                    카메라 렌더링에 쓰는 CPU 시간은 4.6ms에서 3.4ms로 줄었습니다.
-                </div>
-            </div>
-            <div class="challenge-item">
-                <div class="challenge-question">
-                    <span>Q.</span>
-                    <span>근접 사격 시 총구가 몬스터를 뚫고 지나가 명중하지 않는 문제는 어떻게 해결했나요?</span>
-                </div>
-                <div class="challenge-answer">
-                    오버워치의 3인칭 시스템을 참고했습니다. 
-                    플레이어와 적의 거리가 일정 이하일 때는 총구 기준이 아닌 카메라 기준으로 Raycast를 발사하여 
-                    즉시 명중 판정을 처리하도록 구현했습니다.
-                </div>
-            </div>
-            <div class="challenge-item">
-                <div class="challenge-question">
-                    <span>Q.</span>
                     <span>총알이 늘어날수록 커지는 충돌 검사 비용은 어떻게 줄였나요?</span>
                 </div>
                 <div class="challenge-answer">
@@ -277,6 +255,28 @@
                         </div>
                     </figure>
                     <p class="chart-source">1단계는 총알마다 Physics.SphereCast, 2단계는 총알마다 Physics Command 예약, 3단계는 PhysicsManager 일괄 처리. 요청 작성부터 결과 수신까지 충돌 검사만 잰 값(15회 중앙값). 검사 거리 1.5m(300m/s로 5ms 이동), 테스트 씬에 콜라이더 2,000개 추가, Unity 6000.2.9f1 Editor(Release), i3-12100F / RTX 2060. 총알 처리 전체의 이득은 이보다 작고, 비동기 대기와 GC 할당(프레임당 1.8MB)이 남은 과제</p>
+                </div>
+            </div>
+            <div class="challenge-item">
+                <div class="challenge-question">
+                    <span>Q.</span>
+                    <span>FPS에서 총기가 배경에 가려지는 문제를 어떻게 해결했나요?</span>
+                </div>
+                <div class="challenge-answer">
+                    초기에는 Camera Stacking으로 해결했지만 카메라마다 렌더링 전체가 한 번씩, 두 번 도는 문제가 있었습니다. 
+                    이후 TA와 협력해 URP의 Render Feature로 무기와 플레이어를 항상 가장 나중에 렌더링하도록 바꿔 카메라를 하나로 줄였고, 
+                    카메라 렌더링에 쓰는 CPU 시간은 4.6ms에서 3.4ms로 줄었습니다.
+                </div>
+            </div>
+            <div class="challenge-item">
+                <div class="challenge-question">
+                    <span>Q.</span>
+                    <span>근접 사격 시 총구가 몬스터를 뚫고 지나가 명중하지 않는 문제는 어떻게 해결했나요?</span>
+                </div>
+                <div class="challenge-answer">
+                    오버워치의 3인칭 시스템을 참고했습니다. 
+                    플레이어와 적의 거리가 일정 이하일 때는 총구 기준이 아닌 카메라 기준으로 Raycast를 발사하여 
+                    즉시 명중 판정을 처리하도록 구현했습니다.
                 </div>
             </div>
             <div class="challenge-item">
